@@ -1,0 +1,1386 @@
+{
+  "version": 1,
+  "name": "groq-focused-contract-v2-2026-09-23",
+  "phase": "after",
+  "mode": "live",
+  "pair": {
+    "mode": "live",
+    "split": "dev",
+    "selection": [
+      {
+        "id": "industrial-1",
+        "format": "text_pdf",
+        "sha256": "cf6db8674bb62a530679287c05a8444614905723dac00d6dc2b7e88cef918680",
+        "goldSha256": "a940f84a663cdaf4ccf15151f6bc3e7e87d726c3f923b6f7bc94c56729798461"
+      },
+      {
+        "id": "translation-2",
+        "format": "text",
+        "sha256": "98eae449f4e0fbf2897cceb5f5336ba689fb4694993b8e995f63d94e2d7d9e18",
+        "goldSha256": "47c8fd33b9de153de91d9e17ad8cebae6628bcd8ff55c7174775c7c6d183a9c1"
+      },
+      {
+        "id": "office-2",
+        "format": "csv",
+        "sha256": "a6b21462a7f184cf2468b8323124cc37715eea0f10604a31a5ff73481f46314b",
+        "goldSha256": "7cc472c8f2cdc9fa97bfe230722f8789d251be54bef96a93521d0fedf814b0f9"
+      }
+    ],
+    "limits": {
+      "maxRequests": 12,
+      "maxReservedTokens": 90000,
+      "maxWaitMs": 720000
+    },
+    "metricVersion": "fieldops-model-study-2-fixed-unattempted",
+    "synthetic": true,
+    "comparisonKind": "model",
+    "modelStudyProtocolVersion": 2,
+    "models": [
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.8-27b"
+    ],
+    "maxTransportAttempts": 1
+  },
+  "startedAt": "2026-12-12T21:00:04.899Z",
+  "measuredAt": "2026-12-12T21:01:54.788Z",
+  "elapsedMs": 109889,
+  "executionTiming": {
+    "originalPhaseStartedAt": "2026-12-12T21:00:04.899Z",
+    "currentSessionStartedAt": "2026-12-12T21:00:04.899Z",
+    "currentSessionElapsedMs": 109887.58989999999,
+    "sessionCount": 1,
+    "scope": "Phase elapsed time includes interruptions, resumes and quota pacing. Per-document durations in this report include revalidation of saved responses; they are not fresh-generation latency."
+  },
+  "configuration": {
+    "promptVersion": "fieldops-extraction-6",
+    "model": "qwen/qwen3.8-27b",
+    "chunkFailurePolicy": "retain_valid_chunks_v1",
+    "extractionTransport": "focused_fields_v2",
+    "comparisonKind": "model",
+    "modelStudyProtocolVersion": 2,
+    "modelProfile": {
+      "version": "qwen3.8-none-hidden-v1",
+      "reasoning_effort": "none",
+      "reasoning_format": "hidden"
+    },
+    "allowPreviewModel": true,
+    "maxTransportAttempts": 1,
+    "runtime": {
+      "node": "v24.19.0",
+      "platform": "win32",
+      "architecture": "x64",
+      "ocrSha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468"
+    },
+    "files": [
+      {
+        "file": "package.json",
+        "sha256": "5e1025b60f708068947e233776206de0e83671b5b909d456ac67d68c76f5dc80"
+      },
+      {
+        "file": "package-lock.json",
+        "sha256": "96dcb77205b2331a927884b5a5194319a5e28606e677c5b43e829122f1570feb"
+      },
+      {
+        "file": "src/lib/ai/index.ts",
+        "sha256": "a7ce3394e7e6e7853788a42793fce0b5ecd3e562ec6ea958c6c997937348090e"
+      },
+      {
+        "file": "src/lib/ai/schema.ts",
+        "sha256": "a2ea46a85e826396efcc8c3895237595b2b74267b2f5c800f43e3847e0f153ed"
+      },
+      {
+        "file": "src/lib/ai/groq.ts",
+        "sha256": "6cd8dc0778290e166bacf8e9e0e1664972cf64d0f79c0d6156a81656e4cbf601"
+      },
+      {
+        "file": "src/lib/ai/transport.ts",
+        "sha256": "bd8955de733661a2c703fe825119b74006689edb5b8ee4619be62f86fb08c6ef"
+      },
+      {
+        "file": "src/lib/ai/typed-transport.ts",
+        "sha256": "d3fd5a0718c4d00663fbb069368eae591a9838e9bab498d30e5f501685f5a575"
+      },
+      {
+        "file": "src/lib/ai/provider-schema.ts",
+        "sha256": "6eb17400b165c4abf73829b3ab2567cbb2bcc67abadc5b50cacccc02f08b7a21"
+      },
+      {
+        "file": "src/lib/ai/completeness.ts",
+        "sha256": "477e8d435750583b28be2395422569eee7051c2dff8c9df25eedf91e9d4522f1"
+      },
+      {
+        "file": "src/lib/ai/chunks.ts",
+        "sha256": "e047a8f1f17db5954ccdb740fe64125cc5239b75e4487a15b33905f84ec4a1b8"
+      },
+      {
+        "file": "src/lib/processing/index.ts",
+        "sha256": "cc0e1a4e424be7577ce2ac880264295b7e3d46c667a007b78d6d0ded361d6947"
+      },
+      {
+        "file": "src/lib/processing/ocr.ts",
+        "sha256": "3de72affee3322031c807952abafd2f3a396c9995b5d2a6677f7c1cf31360940"
+      },
+      {
+        "file": "src/lib/processing/errors.ts",
+        "sha256": "0b5be22f4666a14ddaf40f56622408075cbdfd551129537f81581340e62dcb88"
+      },
+      {
+        "file": "src/lib/domain/types.ts",
+        "sha256": "9e1997ad4840761cedd147a5c374b2e1d77875947233e4c8ddbafbcfbfe14e5f"
+      },
+      {
+        "file": "src/lib/domain/corrections.ts",
+        "sha256": "36e84d36c664749ecbcdfb8ba0b6acfd573780e4df10b70f1731405b192e9778"
+      },
+      {
+        "file": "src/lib/domain/matching.ts",
+        "sha256": "ebb1cf5161bb481ada58a11c33bbf4496f39bbc25cbb119784f64224dea1a983"
+      },
+      {
+        "file": "src/lib/domain/calculate.ts",
+        "sha256": "56e49e51ea32cce290ff4eda9a248c94e839bd84966e724a021d4cfc33497b91"
+      },
+      {
+        "file": "src/lib/domain/numeric.ts",
+        "sha256": "59d775dfc6646f6bddb9b1a1d07dd27a9e9ff2578b5e5cabb3a9c5384f1f2e66"
+      },
+      {
+        "file": "src/lib/domain/billing.ts",
+        "sha256": "1929017fe6b940d2d540a0617a348fc81c7d1aba0623fb82cf96ca5b4ebe1329"
+      },
+      {
+        "file": "src/lib/domain/decisions.ts",
+        "sha256": "0e5fd38c5990042e87bff6ff8f0b9541ea3a30604b662be5ccf9bd776fdb1409"
+      },
+      {
+        "file": "src/lib/domain/validation.ts",
+        "sha256": "a64021691cce9fe02bb10caa31c8506e8eeb1bbb86962fe09ec63bc4fabb0d51"
+      },
+      {
+        "file": "eval/metrics.ts",
+        "sha256": "378c2ece0b38ddbc71b00f52dfd9950c70af6afad7592aa3fe21ff2b8de7f245"
+      },
+      {
+        "file": "eval/readiness.ts",
+        "sha256": "2359d9b6eca36c29732bf82f74563cab50e1abf573e4ff5c3ce1c0d3948aceeb"
+      },
+      {
+        "file": "eval/charge-alignment.ts",
+        "sha256": "263900aae3311b56fe14032140292a3c79c20f455b84ce343dbc937e6ad2a574"
+      },
+      {
+        "file": "eval/live-control.ts",
+        "sha256": "c4a3bee490f2598a61304c2811b097df3c8b4f93477b40c393e42c0f479b2e40"
+      },
+      {
+        "file": "eval/development-control.ts",
+        "sha256": "1bf523c8db2d76c27831edc721cb25b4e91516ef2c90ed6d4b3ef3c287f00801"
+      },
+      {
+        "file": "scripts/evaluate-development.ts",
+        "sha256": "6c28e3546e7deb13156acca03dc84cf33231faa7342d2f3e60d964fa39417a1d"
+      },
+      {
+        "file": "src/lib/ai/partitioned-transport.ts",
+        "sha256": "6b2d69f017d76a9f815060fc775a15195ec36f9f531ae3a6f22d4926d6ae4d1c"
+      },
+      {
+        "file": "src/lib/ai/provider-error.ts",
+        "sha256": "40925831ccf9cbe850d5054d46c4f7c077eb42c433e5f8435594869ac2bacb8e"
+      },
+      {
+        "file": "src/lib/ai/fact-transport.ts",
+        "sha256": "14c72a0d7232c981894b167bf3fb29b63cd16635c3ed4edd4107ec9019ad828a"
+      },
+      {
+        "file": "src/lib/ai/dates.ts",
+        "sha256": "65d6a6758eca340e174bbdd5b5388f311ff492d71c32f6c4756d6c7b929abcae"
+      },
+      {
+        "file": "src/lib/ai/focused-transport.ts",
+        "sha256": "f7bd12b27f4a984ec7d2cee6ff726fb1dbde3b8699aea4f7e41b649eb7dab522"
+      },
+      {
+        "file": "src/lib/ai/focused-contract.ts",
+        "sha256": "a13c201d4a2d23134105b3db4efac0335d010532a35dffcfadf27c444c0b2473"
+      },
+      {
+        "file": "eval/model-study-control.ts",
+        "sha256": "08d1d44f1040e0c5617c007ea45d8123ca73216dc5dd1e42fae84d8b36e4c9fc"
+      },
+      {
+        "file": "eval/development-outcomes.ts",
+        "sha256": "ffdca144a7ac0359a43640d8eaa80a9aa21752fd380ebc37e4347e73012f9934"
+      },
+      {
+        "file": "scripts/preflight-development.ts",
+        "sha256": "3fefa5ba6dcc6cbedfce51f17a9da2021943b2ca395f79eb3295480297c5412b"
+      },
+      {
+        "file": "scripts/compare-development.ts",
+        "sha256": "69d19e832474c6b37c6cd7baf81c059a3551adc5036134623ff5240b4bac20e7"
+      }
+    ],
+    "sha256": "b6915fb8461cd560744f736002d278147834951c0114e98898aafaa978783198"
+  },
+  "configurationStableDuringRun": true,
+  "modelStudyBudget": {
+    "admission": {
+      "utcDay": "2026-12-12",
+      "ceiling": 180000,
+      "committedEstimatedTokens": 90000,
+      "remainingEstimatedTokens": 90000,
+      "fullPhaseAllocation": 90000,
+      "fullPairFits": false,
+      "phaseFits": true,
+      "scope": "For each phase/day, charge at least its full-phase allocation and the sum of each request's greater reserved estimate or known usage. Unknown requests retain their individual reservation even when another request overruns. Prior metadata is not rewritten. This does not measure provider/account quota or other applications."
+    },
+    "atCompletion": {
+      "utcDay": "2026-12-12",
+      "ceiling": 180000,
+      "committedEstimatedTokens": 180000,
+      "remainingEstimatedTokens": 0,
+      "fullPhaseAllocation": 90000,
+      "fullPairFits": false,
+      "phaseFits": false,
+      "scope": "For each phase/day, charge at least its full-phase allocation and the sum of each request's greater reserved estimate or known usage. Unknown requests retain their individual reservation even when another request overruns. Prior metadata is not rewritten. This does not measure provider/account quota or other applications."
+    },
+    "preflightSha256": "e67c86b898f63323549bff1955e33536ce40288bd775fda836f96808775a2dae",
+    "noAutomaticRetries": true
+  },
+  "dataset": {
+    "requestedDocuments": 3,
+    "logicalItems": 18,
+    "annotatedFields": 140,
+    "formats": [
+      "text_pdf",
+      "text",
+      "csv"
+    ],
+    "synthetic": true,
+    "split": "dev",
+    "heldoutDocumentsRead": 0,
+    "heldoutModelCalls": 0
+  },
+  "completion": {
+    "completeDocuments": 0,
+    "partialDocuments": 0,
+    "rejectedDocuments": 1,
+    "parserFailures": 0,
+    "unattemptedDocuments": 2,
+    "halted": "quota"
+  },
+  "fields": {
+    "statedFieldAccuracy": {
+      "numerator": 0,
+      "denominator": 138,
+      "value": 0
+    },
+    "criticalFieldAccuracy": {
+      "numerator": 0,
+      "denominator": 129,
+      "value": 0
+    },
+    "annotatedMissingStateAccuracy": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "lineItemPrecision": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "lineItemRecall": {
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0
+    },
+    "annotatedReviewSignalRecall": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "sourceReferenceResolvability": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "correctFieldLocationAgreement": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "readiness": {
+    "passingDocuments": 0,
+    "requestedDocuments": 3,
+    "auditedOutputs": 0,
+    "correctCriticalFields": {
+      "numerator": 0,
+      "denominator": 129
+    },
+    "evidenceBackedCriticalFields": {
+      "numerator": 0,
+      "denominator": 129
+    },
+    "correctCriticalNonValueStates": {
+      "numerator": 0,
+      "denominator": 2
+    },
+    "sourceLinkedCriticalNonValueStates": {
+      "numerator": 0,
+      "denominator": 2
+    },
+    "completeExpectedItems": {
+      "numerator": 0,
+      "denominator": 18
+    },
+    "scope": "Separate selected-annotation quality gate; application complete/ready status and identifier-only row recall are insufficient. Rejected and unattempted documents do not pass and remain in the fixed quality denominators. Critical non-value states must agree without synthesizing absent containers; not_stated is absence of assertion, not verified absence. Source-linked non-value counts are separate diagnostics. No claim of unannotated semantic correctness or held-out reliability."
+  },
+  "missingStateAudit": {
+    "unsourcedMatchingStates": 0,
+    "scope": "Historical missing-state scoring is unchanged. A matching not-stated/not-applicable/ambiguous default without source evidence is not verified absence, especially after rejected sections. Inspect this diagnostic separately from accuracy."
+  },
+  "observedUsage": {
+    "dispatches": 2,
+    "reservedAttemptSlots": 2,
+    "reservedTokens": 10297,
+    "accountedTokenFloor": 10297,
+    "waitedMs": 105817,
+    "returnedResponses": 1,
+    "responsesWithoutUsage": 0,
+    "inputTokens": 910,
+    "outputTokens": 1178,
+    "responseElapsedMs": 2793,
+    "failures": 1,
+    "rejections": 0,
+    "providerInvoiceUsd": null,
+    "scope": "One attempt per dispatch with no automatic retry. Whole-phase estimated reservations are additionally charged to the shared UTC-day ledger; unknown usage is never refunded. Returned token totals exclude unavailable usage and are not measured billing or account-wide remaining quota."
+  },
+  "measurements": [
+    {
+      "id": "industrial-1",
+      "status": "rejected",
+      "parser": {
+        "complete": true,
+        "units": 2,
+        "parsedUnits": 2,
+        "sourceCount": 40,
+        "itemIdentifierCoverage": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "sourceLocationsPresent": {
+          "numerator": 40,
+          "denominator": 40,
+          "value": 1
+        },
+        "boxesWithinPage": {
+          "numerator": 40,
+          "denominator": 40,
+          "value": 1
+        }
+      },
+      "parserElapsedMs": 825.9384,
+      "errorCode": "quota",
+      "score": {
+        "statedFieldAccuracy": {
+          "numerator": 0,
+          "denominator": 46,
+          "value": 0
+        },
+        "criticalFieldAccuracy": {
+          "numerator": 0,
+          "denominator": 43,
+          "value": 0
+        },
+        "annotatedMissingStateAccuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "lineItemPrecision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "lineItemRecall": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "annotatedReviewSignalRecall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "sourceReferenceResolvability": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correctFieldLocationAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "failures": [
+          {
+            "path": "supplier.name",
+            "expected": "Alder Industrial supplies",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "quotationNumber",
+            "expected": "INDUSTRIAL-1-26",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "date",
+            "expected": "2026-09-10",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-1.identifier",
+            "expected": "INDUSTRIAL-1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-1.quantity",
+            "expected": "200",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-1.unit",
+            "expected": "each",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-1.unitPrice",
+            "expected": "0.18",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-1.lineAmount",
+            "expected": "36.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-1.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.identifier",
+            "expected": "INDUSTRIAL-2",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.quantity",
+            "expected": "3",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.unit",
+            "expected": "pack",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.unitPrice",
+            "expected": "24.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.lineAmount",
+            "expected": "72.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.packageSize",
+            "expected": "10",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-2.packageUnit",
+            "expected": "pair",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-3.identifier",
+            "expected": "INDUSTRIAL-3",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-3.quantity",
+            "expected": "5",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-3.unit",
+            "expected": "l",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-3.unitPrice",
+            "expected": "12.50",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-3.lineAmount",
+            "expected": "62.50",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-3.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-4.identifier",
+            "expected": "INDUSTRIAL-4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-4.quantity",
+            "expected": "2",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-4.unit",
+            "expected": "each",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-4.unitPrice",
+            "expected": "34.50",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-4.lineAmount",
+            "expected": "69.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-4.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.identifier",
+            "expected": "INDUSTRIAL-5",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.quantity",
+            "expected": "2",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.unit",
+            "expected": "hour",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.unitPrice",
+            "expected": "80.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.lineAmount",
+            "expected": "160.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-5.billingBasis",
+            "expected": "hourly",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.identifier",
+            "expected": "INDUSTRIAL-6",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.quantity",
+            "expected": "1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.unit",
+            "expected": "project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.unitPrice",
+            "expected": "140.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.lineAmount",
+            "expected": "140.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.industrial-1-line-6.billingBasis",
+            "expected": "fixed_project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "statedSubtotal",
+            "expected": "539.50",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "statedTotal",
+            "expected": "615.31",
+            "actual": null,
+            "state": "no_accepted_output"
+          }
+        ],
+        "mappedItems": {}
+      },
+      "extractionElapsedMs": 109034.4043
+    },
+    {
+      "id": "translation-2",
+      "status": "not_attempted",
+      "errorCode": "quota",
+      "score": {
+        "statedFieldAccuracy": {
+          "numerator": 0,
+          "denominator": 48,
+          "value": 0
+        },
+        "criticalFieldAccuracy": {
+          "numerator": 0,
+          "denominator": 45,
+          "value": 0
+        },
+        "annotatedMissingStateAccuracy": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0
+        },
+        "lineItemPrecision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "lineItemRecall": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "annotatedReviewSignalRecall": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0
+        },
+        "sourceReferenceResolvability": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correctFieldLocationAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "failures": [
+          {
+            "path": "supplier.name",
+            "expected": "Beacon Translation services",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "quotationNumber",
+            "expected": "TRANSLATION-2-26",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "date",
+            "expected": "2026-09-10",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.identifier",
+            "expected": "TRANSLATION-1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.quantity",
+            "expected": "1200",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.unit",
+            "expected": "word",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.unitPrice",
+            "expected": "0.11",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.lineAmount",
+            "expected": "132.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-1.billingBasis",
+            "expected": "per_word",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.identifier",
+            "expected": "TRANSLATION-2",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.quantity",
+            "expected": "1200",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.unit",
+            "expected": "word",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.unitPrice",
+            "expected": "0.04",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.lineAmount",
+            "expected": "48.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-2.billingBasis",
+            "expected": "per_word",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.identifier",
+            "expected": "TRANSLATION-3",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.quantity",
+            "expected": "4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.unit",
+            "expected": "hour",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.unitPrice",
+            "expected": "32.90",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.lineAmount",
+            "expected": "131.60",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-3.billingBasis",
+            "expected": "hourly",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.identifier",
+            "expected": "TRANSLATION-4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.quantity",
+            "expected": "1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.unit",
+            "expected": "project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.unitPrice",
+            "expected": "84.60",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.lineAmount",
+            "expected": "84.60",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-4.billingBasis",
+            "expected": "fixed_project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.identifier",
+            "expected": "TRANSLATION-5",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.quantity",
+            "expected": "1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.unit",
+            "expected": "project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.unitPrice",
+            "expected": "56.40",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.lineAmount",
+            "expected": "56.40",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-5.billingBasis",
+            "expected": "fixed_project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.identifier",
+            "expected": "TRANSLATION-6",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.quantity",
+            "expected": "1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.unit",
+            "expected": "account",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.unitPrice",
+            "expected": "169.20",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.lineAmount",
+            "expected": "169.20",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.translation-2-line-6.billingBasis",
+            "expected": "monthly",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "statedSubtotal",
+            "expected": "621.80",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "statedTotal",
+            "expected": "677.76",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "charges.0.amount",
+            "expected": null,
+            "actual": null,
+            "state": "no_accepted_output"
+          }
+        ],
+        "mappedItems": {}
+      }
+    },
+    {
+      "id": "office-2",
+      "status": "not_attempted",
+      "errorCode": "quota",
+      "score": {
+        "statedFieldAccuracy": {
+          "numerator": 0,
+          "denominator": 44,
+          "value": 0
+        },
+        "criticalFieldAccuracy": {
+          "numerator": 0,
+          "denominator": 41,
+          "value": 0
+        },
+        "annotatedMissingStateAccuracy": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0
+        },
+        "lineItemPrecision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "lineItemRecall": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "annotatedReviewSignalRecall": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0
+        },
+        "sourceReferenceResolvability": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correctFieldLocationAgreement": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "failures": [
+          {
+            "path": "supplier.name",
+            "expected": "Beacon Office IT",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "quotationNumber",
+            "expected": "OFFICE-2-26",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "date",
+            "expected": "2026-09-10",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-1.identifier",
+            "expected": "OFFICE-1",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-1.quantity",
+            "expected": "4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-1.unit",
+            "expected": "each",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-1.unitPrice",
+            "expected": "206.80",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-1.lineAmount",
+            "expected": "827.20",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-1.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-2.identifier",
+            "expected": "OFFICE-2",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-2.quantity",
+            "expected": "10",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-2.unit",
+            "expected": "each",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-2.unitPrice",
+            "expected": "11.28",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-2.lineAmount",
+            "expected": "112.80",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-2.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-3.identifier",
+            "expected": "OFFICE-3",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-3.quantity",
+            "expected": "4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-3.unit",
+            "expected": "each",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-3.unitPrice",
+            "expected": "42.30",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-3.lineAmount",
+            "expected": "169.20",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-3.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-4.identifier",
+            "expected": "OFFICE-4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-4.quantity",
+            "expected": "100",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-4.unit",
+            "expected": "m",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-4.unitPrice",
+            "expected": "1.13",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-4.lineAmount",
+            "expected": "113.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-4.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.identifier",
+            "expected": "OFFICE-5",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.quantity",
+            "expected": "4",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.unit",
+            "expected": "device",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.unitPrice",
+            "expected": "84.60",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.lineAmount",
+            "expected": "338.40",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-5.billingBasis",
+            "expected": "fixed_project",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.identifier",
+            "expected": "OFFICE-6",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.quantity",
+            "expected": "6",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.unit",
+            "expected": "hour",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.unitPrice",
+            "expected": "56.40",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.lineAmount",
+            "expected": "338.40",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.currency",
+            "expected": "SGD",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "items.office-2-line-6.billingBasis",
+            "expected": "hourly",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "statedSubtotal",
+            "expected": "1899.00",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "statedTotal",
+            "expected": "2069.91",
+            "actual": null,
+            "state": "no_accepted_output"
+          },
+          {
+            "path": "charges.0.amount",
+            "expected": null,
+            "actual": null,
+            "state": "no_accepted_output"
+          }
+        ],
+        "mappedItems": {}
+      }
+    }
+  ],
+  "limitations": [
+    "Development-only adaptive evidence; no held-out or general supplier-format accuracy claim.",
+    "All complete selected documents are supplied; no cropped successful section is substituted for a quotation.",
+    "Field metrics include partial accepted output. Rejected attempted documents earn zero credit; unattempted documents are counted separately. Zero source/precision denominators mean unavailable.",
+    "Item alignment uses exact identifiers. Source reference resolvability and location agreement are narrower than independent semantic correctness.",
+    "Matching and arithmetic are not remeasured by this extraction-only cohort. No model matching calls are made.",
+    "A complete extraction status does not imply every field is correct or every review issue resolved. Inspect accuracy denominators and issues.",
+    "Code/runtime drift during execution invalidates a paired causal comparison and is exposed explicitly.",
+    "This executable imports no deployment client and makes no production writes. Its environment guard is defense in depth, not an audit of other simultaneously running processes."
+  ]
+}

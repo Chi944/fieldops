@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "name": "groq-focused-contract-v2-2026-09-23",
+  "phase": "after",
+  "auditedAt": "2026-12-12T21:02:03.504Z",
+  "mode": "offline_focused_task_audit",
+  "reportSha256": "9375ca30d55086cba274d498ea6a8e95ce3537d1eafeb0f9471508bfc0d7d9ed",
+  "journalSha256": "78af5e116686d691e06f5bed85c0a224d598e33524a6b3954c508b59bd01636d",
+  "auditCodeSha256": "f1d4f311a5565720f06c00348984ed7420ba833beebbae7e7ed3cb6538566a03",
+  "configurationHash": "b6915fb8461cd560744f736002d278147834951c0114e98898aafaa978783198",
+  "providerCalls": 0,
+  "heldoutReads": 0,
+  "documents": [
+    {
+      "id": "industrial-1",
+      "status": "rejected",
+      "retainedOutputAvailable": false,
+      "freshJournal": {
+        "dispatchReservations": 2,
+        "returnedResponses": 1,
+        "responsesWithoutUsage": 0,
+        "rejectionEvents": 0,
+        "cachedRejectionEvents": 0
+      },
+      "plannedTasks": 4,
+      "sourceTargets": 40,
+      "attemptedTasks": null,
+      "validatedTasks": null,
+      "rejectedTasks": null,
+      "failedTargets": null,
+      "limitation": "No returned quotation; exact failed-task attribution and retained-value checks are unavailable. Fresh dispatch/response counts are not silently treated as unique tasks."
+    },
+    {
+      "id": "translation-2",
+      "status": "not_attempted",
+      "retainedOutputAvailable": false,
+      "freshJournal": {
+        "dispatchReservations": 0,
+        "returnedResponses": 0,
+        "responsesWithoutUsage": 0,
+        "rejectionEvents": 0,
+        "cachedRejectionEvents": 0
+      },
+      "plannedTasks": 4,
+      "sourceTargets": 32,
+      "attemptedTasks": 0,
+      "validatedTasks": null,
+      "rejectedTasks": null,
+      "failedTargets": null,
+      "limitation": "No returned quotation; exact failed-task attribution and retained-value checks are unavailable. Fresh dispatch/response counts are not silently treated as unique tasks."
+    },
+    {
+      "id": "office-2",
+      "status": "not_attempted",
+      "retainedOutputAvailable": false,
+      "freshJournal": {
+        "dispatchReservations": 0,
+        "returnedResponses": 0,
+        "responsesWithoutUsage": 0,
+        "rejectionEvents": 0,
+        "cachedRejectionEvents": 0
+      },
+      "plannedTasks": 4,
+      "sourceTargets": 27,
+      "attemptedTasks": 0,
+      "validatedTasks": null,
+      "rejectedTasks": null,
+      "failedTargets": null,
+      "limitation": "No returned quotation; exact failed-task attribution and retained-value checks are unavailable. Fresh dispatch/response counts are not silently treated as unique tasks."
+    }
+  ],
+  "limitations": [
+    "Task validation and partial availability are not semantic extraction correctness. Resolvable field references do not prove that cited text supports a claim.",
+    "Failed-target counts use the focused planner, excluding repeated read-only context. No legacy character-chunk assumptions are used.",
+    "Returned task counts are checked against metadata and exact static failed-task issue sets. Fresh journal counts are separate and may include cached reuse or operational failures.",
+    "No output means exact task attribution is unavailable. This audit does not decode, repair, replay or accept rejected replies.",
+    "The cost probe uses approved singleton groups solely to test unresolved coverage/evidence blocking; it is not a comparative recommendation or matching-quality benchmark.",
+    "Only sanitized counts and hashes are published. Source arrays, supplier values, source identifiers and model replies remain private."
+  ]
+}
