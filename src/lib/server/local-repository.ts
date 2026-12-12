@@ -32,7 +32,7 @@ function removeRecoveredHistory(state: State, comparisonId: string) {
 export class LocalRepository implements Repository {
   readonly mode = "local" as const;
   readonly directory: string;
-  constructor(directory = process.env.FIELDOPS_DATA_DIR || resolve(process.cwd(), ".fieldops")) { this.directory = resolve(directory); }
+  constructor(directory = process.env.FIELDOPS_DATA_DIR || resolve(process.cwd(), ".fieldops")) { this.directory = resolve(/* turbopackIgnore: true */ directory); }
   private async state(): Promise<State> {
     try {
       const state = JSON.parse(await readFile(join(this.directory, "state.json"), "utf8")) as State;
