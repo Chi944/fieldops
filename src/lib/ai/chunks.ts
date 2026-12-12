@@ -14,12 +14,23 @@ export function rows(parsed: ParsedDocument): SourceSpan[][] {
   }
   return result;
 }
-/** This heuristic only bounds batching; it never drops or classifies source data. */
+// Timing clauses can contain as many numbers as a price line. Remove only
+// their duration/date tokens from the weak quantity heuristic. Keep other
+// numbers, explicit prices and adjacent spreadsheet columns in scope.
+function withoutDeadlines(text: string): string {
+  return text
+    .replace(/\b(?:lead time|delivery(?: time)?|payment(?: terms)?|due|net|payable|valid(?:ity)?(?: for)?)\s*[:=]?\s*(?:within\s+|net\s+)?\d+(?:\s*[-–]\s*\d+)?\s*(?:(?:business|working|calendar)\s+)?(?:hours?|days?|weeks?|months?)\b/gi, " ")
+    .replace(/\b(?:valid until|expires?|expiry(?: date)?|due(?: date)?|delivery date|payment date)\s*[:=]?\s*(?:\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}|\d{1,2}\s+[a-z]{3,9}\s+\d{4}|[a-z]{3,9}\s+\d{1,2},?\s+\d{4})\b/gi, " ");
+}
+
+/** Used by batching and omission review. Original source text stays intact. */
 export function pricedRow(row: SourceSpan[]): boolean {
   const text = row.map(source => source.text).join(" ");
   if (/\b(?:unit\s*(?:price|rate)|hourly\s*rate)\s*[:=]?\s*(?:[A-Z]{3}\s*)?[$€£¥]?\s*\d/i.test(text)) return true;
   if (/\b(?:qty|quantity)\b.*\d/i.test(text) && /\b(?:price|amount|rate|total)\b.*\d|[$€£¥]\s*\d/i.test(text)) return true;
-  if (/\d\s*(?:each|ea|pcs?|packs?|boxes?|pairs?|kg|litres?|liters?|hours?|days?|months?|projects?)\b/i.test(text) && (text.match(/\d+(?:[.,]\d+)?/g)?.length ?? 0) >= 3) return true;
+  const quantities = withoutDeadlines(text);
+  if (quantities !== text && (quantities.match(/\d+(?:[.,]\d+)?/g)?.length ?? 0) >= 2 && /\d\s*(?:hours?|days?|months?)\b/i.test(text)) return true;
+  if (/\d\s*(?:each|ea|pcs?|packs?|boxes?|pairs?|kg|litres?|liters?|hours?|days?|months?|projects?)\b/i.test(quantities) && (quantities.match(/\d+(?:[.,]\d+)?/g)?.length ?? 0) >= 3) return true;
   // Spreadsheet prices may be labelled only in a separate column-header row.
   return row[0]?.kind === "sheet" && row.filter(source => /^\s*[-+]?\d[\d., '\u00a0\u202f]*(?:\s*\[formula:.*)?\s*$/.test(source.text)).length >= 2 && row.some(source => /[a-z]/i.test(source.text)) && !/^\s*(?:sub\s*total|grand total|tax|vat|gst|shipping)\b/i.test(text);
 }

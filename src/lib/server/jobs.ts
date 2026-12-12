@@ -72,15 +72,21 @@ export async function executeRun(repository: Repository, id: string): Promise<vo
     await update("extracting", 60, "Interpreting quotation fields against the preserved source evidence.");
     if (!configuration().model) throw new ApiError(503, "ai_unavailable", "AI interpretation is disabled. The source was preserved for manual review. This run retains its selected AI mode and can be retried explicitly after AI is enabled.");
     const { extractQuotation } = await import("@/lib/ai");
-    const quotation = await extractQuotation(parsed, { signal: controller.signal, extractionVersion: run.extractionVersion, checkpoint: {
-      get: async (key) => await repository.getCheckpoint(document.id, key) as import("@/lib/ai").AIResult | null,
-      set: async (key, value) => { if (run) await repository.saveCheckpoint(run, key, value); },
-      reject: async (key, result, code, context) => {
-        if (run && !controller.signal.aborted) await repository.saveCheckpoint(run, `rejected:${key}:${Date.now()}:${randomUUID()}`, {
-          requestKey: key, code, cached: context?.cached ?? false, result, runId: run.id, extractionVersion: run.extractionVersion, createdAt: new Date().toISOString(),
-        });
+    // Opt in only after validation. The stored run mode and configuration
+    // checks above always take precedence over the choice of transport.
+    const candidate = process.env.FIELDOPS_EXTRACTION_TRANSPORT === "focused_fields_v3";
+    const quotation = await extractQuotation(parsed, { signal: controller.signal, extractionVersion: run.extractionVersion,
+      ...(candidate ? { extractionTransport: "focused_fields_v3", chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 } : {}),
+      checkpoint: {
+        get: async (key) => await repository.getCheckpoint(document.id, key) as import("@/lib/ai").AIResult | null,
+        set: async (key, value) => { if (run) await repository.saveCheckpoint(run, key, value); },
+        reject: async (key, result, code, context) => {
+          if (run && !controller.signal.aborted) await repository.saveCheckpoint(run, `rejected:${key}:${Date.now()}:${randomUUID()}`, {
+            requestKey: key, code, cached: context?.cached ?? false, result, runId: run.id, extractionVersion: run.extractionVersion, createdAt: new Date().toISOString(),
+          });
+        },
       },
-    } });
+    });
     await update("reconciling", 90, "Checking quantities, amounts, totals and extraction coverage.");
     const { reconcileQuotation } = await import("@/lib/domain/validation");
     const reviewed = reconcileQuotation({ ...quotation, extractionVersion: run.extractionVersion, isDemo: false, sourceUrl: `/api/documents/${document.id}/source`, supersedesId: document.supersedesId });

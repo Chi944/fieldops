@@ -89,16 +89,16 @@ Original links require ownership and redirect to a 60-second signed GET URL. Dir
 
 ## 4. Trigger development check and production worker
 
-The dedicated project is `proj_gqdrztfnxotydnuhiaku`, the default in `trigger.config.ts`; `TRIGGER_PROJECT_ID` can explicitly override it. The npm registry check found SDK, build extension and CLI version **4.5.16** to be current. SDK and build extension are both pinned exactly to `4.5.16`: the CLI rejected a caret build-extension declaration even though it resolved to the same installed version. Keep these declarations and CLI version aligned. The config explicitly remains in `tsconfig.json`'s include list and `.trigger/` is gitignored. [Official manual setup](https://trigger.dev/docs/manual-setup).
+The dedicated project defaults to `proj_gqdrztfnxotydnuhiaku` in `trigger.config.ts`. Set `TRIGGER_PROJECT_ID` only to override it. Use CLI version **4.9.7** to match the pinned SDK and build extension. Keep all three versions aligned. The TypeScript config includes `trigger.config.ts` and Git ignores `.trigger/`. [Official manual setup](https://trigger.dev/docs/manual-setup).
 
 Development setup is verified under account `Chi944` on Free. The default-profile CLI registered all three tasks with `node-24`, version `20260912.1`. The development-only key named **FieldOps local development** is stored in ignored `.env.trigger.local`; no production key was substituted. Its configured expiry is 12 December 2026. See [the development guide](trigger-development.md) for its access scope, exact verified run and repeatable checks.
 
 For a fresh checkout, sign in using the default CLI profile and configure the project's **development** `TRIGGER_SECRET_KEY` in `.env.trigger.local`, with `TRIGGER_PROJECT_ID=proj_gqdrztfnxotydnuhiaku`, `FIELDOPS_PROCESSING_MODE=parse_only` and false Groq confirmation flags. Keep database, storage and model credentials out of this smoke-test environment. Never paste the key into a terminal argument or task payload.
 
 ```powershell
-npx trigger.dev@4.5.16 login --skip-telemetry
-npx trigger.dev@4.5.16 whoami --skip-telemetry
-npx trigger.dev@4.5.16 dev --env-file .env.trigger.local --skip-telemetry
+npx trigger.dev@4.9.7 login --skip-telemetry
+npx trigger.dev@4.9.7 whoami --skip-telemetry
+npx trigger.dev@4.9.7 dev --env-file .env.trigger.local --skip-telemetry
 ```
 
 Keep that process running, then run `npx tsx scripts/trigger-smoke.ts` from a second terminal. The script submits or resumes its saved development run. For a fresh execution after code changes, use the Development dashboard to test `fieldops-health-check` with payload `{}`; an existing receipt makes the script inspect its previous run. The task uses `task()`, is configured for micro/30 seconds/one attempt/concurrency one, and checks a fixed in-memory CSV plus Decimal arithmetic. The actual run `run_06g9f02hnt6o8ef655fuqn0r01` reached **COMPLETED**, with 18 source cells, a USD `251.30` total, and zero model/database/private-file calls. Its nonsecret receipt is `.fieldops/trigger-dev-smoke.json`. No real quotation belongs in the payload. [CLI development mode](https://trigger.dev/docs/cli-dev-commands).
@@ -115,14 +115,14 @@ After development acceptance and production configuration, prepare OCR data and 
 
 ```powershell
 npx tsx scripts/process.ts --prepare-ocr
-npx trigger.dev@4.5.16 whoami --skip-telemetry
+npx trigger.dev@4.9.7 whoami --skip-telemetry
 # Only if the dedicated Free account is not connected:
-npx trigger.dev@4.5.16 login --skip-telemetry
-npx trigger.dev@4.5.16 deploy --dry-run --skip-telemetry
-npx trigger.dev@4.5.16 deploy
+npx trigger.dev@4.9.7 login --skip-telemetry
+npx trigger.dev@4.9.7 deploy --dry-run --skip-telemetry
+npx trigger.dev@4.9.7 deploy
 ```
 
-`trigger.config.ts` selects `node-24`, supported by the installed SDK 4.5.16 and PDF.js version. Do not replace it with the older unversioned `node` runtime. The application targets Node 24 as well. [Runtime configuration](https://trigger.dev/docs/config/config-file).
+`trigger.config.ts` selects `node-24`, supported by the installed SDK 4.9.7 and PDF.js version. Do not replace it with the older unversioned `node` runtime. The application targets Node 24 as well. [Runtime configuration](https://trigger.dev/docs/config/config-file).
 
 The worker externalizes PDF.js, `@napi-rs/canvas`, Sharp, Tesseract.js and ExcelJS. Its only additional data glob is `.fieldops/tessdata/**`; verify `eng.traineddata.gz` is present. Inspect dry-run dependencies for matching versions, security overrides and Linux native optional dependencies. Windows import tests do not verify the deployed Linux image. Do not copy Windows binaries or private `.fieldops/personal` data into the worker. Leave local path overrides unset. [Additional files](https://trigger.dev/docs/config/extensions/additionalFiles), [Sharp installation](https://sharp.pixelplumbing.com/install/), [Trigger deployment](https://trigger.dev/docs/deployment/overview).
 
@@ -135,6 +135,8 @@ The database reserves USD 0.13 of estimated compute credit per new job or explic
 First verify parser-only processing on synthetic originals. A readable upload should reach `source_ready` and support manual entry, evidence review, matching and export. Incomplete source coverage must remain visible. Admission pins the processing mode; finalization and retry cannot promote an existing parser-only source to AI.
 
 Then sign into Groq, confirm the actual account is on its Free Plan, enable Zero Data Retention in Data Controls, and create a dedicated API key. Configure `FIELDOPS_PROCESSING_MODE=ai`, `GROQ_API_KEY`, an allowed `GROQ_MODEL`, `GROQ_FREE_TIER_CONFIRMED=true` and `GROQ_ZDR_CONFIRMED=true` in **both Vercel and Trigger production**. Allowed models are `openai/gpt-oss-120b` (default) and `openai/gpt-oss-20b`. Do not set confirmation flags before checking the account. They record operator confirmation; they cannot verify provider settings. [Groq data controls](https://console.groq.com/docs/your-data), [rate limits](https://console.groq.com/docs/rate-limits).
+
+For the [December evidence candidate](groq-evidence-v3.md), first complete its validation protocol. Only if it passes, deploy the matching worker, select `FIELDOPS_EXTRACTION_TRANSPORT=focused_fields_v3` and `GROQ_MODEL=openai/gpt-oss-120b` in both runtimes and check the worker version before admitting AI jobs. The transport setting alone leaves parser-only processing unchanged.
 
 Use a newly uploaded synthetic quotation to verify structured extraction, source references, quota waits and recovery. A configured key or `canExtract: true` is not proof of a successful model request or accuracy. Report development results as development results; do not claim held-out accuracy before the frozen held-out run. If Free service is unavailable, keep manual review available; there is no paid fallback or bridge from Claude, Codex or Cursor desktop subscriptions. The personal launcher independently defaults to parser-only and clears inherited model/cloud credentials; its explicit `--ai` option imports only separately verified local Free/ZDR model settings. Hosted AI remains disabled while complete-document reliability is unresolved.
 

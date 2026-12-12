@@ -112,7 +112,7 @@ function definitions(knownIds: string[]) {
   const tier = z.object({ min: decimal, max: decimal.nullable(), unitPrice: decimal, unit: z.string(), basis: z.enum(["all_units", "graduated", "ambiguous"]), sourceIds }).strict();
   const discount = z.object({ kind: z.enum(["percent", "fixed"]), value: decimal, basis: z.enum(["unit", "line", "order", "ambiguous"]), alreadyIncluded: z.boolean(), sourceIds }).strict();
   const optionalKeys = sectionFieldKeys.item.filter(key => !(coreItemKeys as readonly string[]).includes(key));
-  const item = z.object({ ...Object.fromEntries(coreItemKeys.map(key => [key, numericKeys.has(key) ? numericField : field])),
+  const item = z.object({ description: field, identifier: field, quantity: numericField, unit: field, unitPrice: numericField, lineAmount: numericField, currency: field,
     fields: z.array(field.extend({ key: z.enum(optionalKeys) })), attributes, kind: z.enum(["goods", "service", "mixed", "unknown"]), taxBasis: z.enum(["inclusive", "exclusive", "not_stated"]), tiers: z.array(tier), discounts: z.array(discount).max(1) }).strict();
   const charge = z.object({ label: field, kind: field, amount: numericField, currency: field, attributes,
     billingPeriod: field, appliesTo: field, itemSourceId: sourceId.nullable() }).strict();

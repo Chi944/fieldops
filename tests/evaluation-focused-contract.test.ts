@@ -69,11 +69,13 @@ describe("offline focused contract diagnostics", () => {
     const original = finalized(); expect(() => assertContractAuditSource(original, original.name, "before")).not.toThrow();
     for (const value of [{ ...original, measuredAt: undefined }, { ...original, dataset: { ...original.dataset, split: "heldout" } }, { ...original, configuration: { ...original.configuration, extractionTransport: "focused_fields_v2" } }, { ...original, configurationStableDuringRun: false }]) expect(() => assertContractAuditSource(value, original.name, "before")).toThrow();
   });
-  it("keeps the historical default and requires an explicit live-development v2 transport selection", () => {
+  it("keeps the historical default and requires an explicit live-development v2 or v3 transport selection", () => {
     const base = ["--name", "synthetic-new-contract", "--phase", "after"];
     expect(parseDevelopmentOptions(base).extractionTransport).toBe("legacy_v5");
     expect(() => parseDevelopmentOptions([...base, "--extraction-transport", "focused_fields_v2"])).toThrow();
     expect(parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v2"]).extractionTransport).toBe("focused_fields_v2");
-    expect(() => parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v3"])).toThrow();
+    expect(() => parseDevelopmentOptions([...base, "--extraction-transport", "focused_fields_v3"])).toThrow();
+    expect(parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v3"]).extractionTransport).toBe("focused_fields_v3");
+    expect(() => parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v4"])).toThrow();
   });
 });
