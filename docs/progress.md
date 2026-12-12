@@ -213,3 +213,9 @@
 
 - Authenticated with the dedicated local key and verified both configured model IDs. The 364 targeted tests passed in 42 files. The [live results](groq-live-validation-2026-12-13.md) use the unchanged September preflight and three synthetic development originals.
 - GPT-OSS returned 14/18 aligned items, 101/129 correct critical fields and zero complete quotations. Two sections failed evidence checks for unsupported package assertions. Qwen stopped on a quota error during the first file. Both offline audits and the comparison passed. Production remains parser-only and the local study reservations are intact.
+
+## 13 December 2026 — evidence checks before the next free window
+
+- Added a versioned package contract, issuer recovery and a narrower deadline heuristic. The [candidate and rerun protocol](groq-evidence-v3.md) preserve prior scores. The frozen requests cover 99 development records with 12 calls planned per model. No new model results or held-out data were used.
+- The initial release audit found 28 production dependency findings. Updated the lockfile, Next.js, Sharp, Trigger packages, schema validation and transitive authentication and archive libraries. Both audits now report zero findings. Excluded runtime-only paths from build tracing after the first local build warned about repository-wide tracing. All 28 final traces were clear.
+- After updating a stale version-selection test and correcting the package citation type check, the complete local run passed 614 tests in 72 files with PostgreSQL, 10 browser workflows, type checking, lint and build. Hosted processing remains parser-only pending a successful live evaluation and release checks.
