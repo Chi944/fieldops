@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 import ExcelJS from "exceljs";
-import { createCanvas } from "@napi-rs/canvas";
-import { access } from "node:fs/promises";
+import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { parseDocument, ProcessingError } from "../src/lib/processing";
 import { ocrDataDirectory } from "../src/lib/processing/ocr";
@@ -78,8 +78,11 @@ describe("real document parsers", () => {
   });
   it("runs real English OCR on a created scan with region evidence", async () => {
     await access(path.join(ocrDataDirectory(), "eng.traineddata.gz"));
+    // Render the same glyphs on Windows and on Linux runners without Arial.
+    const font = await readFile(path.join(process.cwd(), "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff"));
+    expect(GlobalFonts.register(font, "FieldOpsScan")).toBeTruthy();
     const canvas = createCanvas(1300, 400); const context = canvas.getContext("2d");
-    context.fillStyle = "white"; context.fillRect(0, 0, 1300, 400); context.fillStyle = "black"; context.font = "40px Arial";
+    context.fillStyle = "white"; context.fillRect(0, 0, 1300, 400); context.fillStyle = "black"; context.font = "40px FieldOpsScan";
     context.fillText("ACME SUPPLIER QUOTATION Q-101", 60, 80); context.fillText("Widget   10 each   USD 12.50   125.00", 60, 160); context.fillText("Payment due within 30 days", 60, 240);
     const parsed = await parseDocument({ documentId: "scan-a", filename: "scan.png", bytes: canvas.toBuffer("image/png") });
     expect(parsed.sources.map(source => source.text).join(" ")).toMatch(/Widget/i);
