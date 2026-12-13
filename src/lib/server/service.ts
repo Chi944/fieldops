@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { emptyQuotation, emptyItem, absent, LIMITS, type Comparison, type FieldValue, type MatchGroup, type ProcessingMode } from "@/lib/domain/types";
-import { applyCorrection } from "@/lib/domain/corrections";
+import { applyCorrection, invalidateSummaryProofs } from "@/lib/domain/corrections";
 import { reconcileQuotation } from "@/lib/domain/validation";
 import { authorize, type RequestContext } from "./context";
 import { ApiError, json } from "./errors";
@@ -134,7 +134,7 @@ export async function addItem(request: Request, comparisonId: string) {
     const value = input.item[key]; if (value === undefined) continue;
     comparison.corrections.push({ id: randomUUID(), operation: "add_item", quotationId: quotation.id, path: `items.${item.id}.${key}`, before: absent(), after: { state: "value", value, raw: null, sourceIds: [...sourceIds], origin: "user" }, author: context.user.id, createdAt: now, reason: `Added source line manually: ${input.reason}`, baseVersion: input.baseRevision });
   }
-  quotation.items.push(item); invalidateManualReview(quotation); quotation.status = "partial";
+  quotation.items.push(item); invalidateSummaryProofs(quotation); invalidateManualReview(quotation); quotation.status = "partial";
   comparison.quotations = comparison.quotations.map((q) => q.id === quotation.id ? reconcileQuotation(q) : q);
   for (const g of comparison.groups) if (g.status === "approved") { g.status = "stale"; g.approvedRevision = null; }
   await context.repository.save(context.ownerId, comparison, input.baseRevision); return json({ comparison: await context.repository.get(context.ownerId, comparisonId) });

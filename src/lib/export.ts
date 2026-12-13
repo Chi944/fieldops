@@ -258,8 +258,8 @@ export async function comparisonWorkbook(
         q.filename,
         c.itemId ?? (c.appliesTo === "quotation" ? "Quotation" : "Unknown scope"),
         c.kind,
-        `${c.label}: ${c.amount.value ?? c.amount.state} ${c.currency.value ?? "currency not stated"}; applies to ${c.appliesTo}; ${c.billingPeriod ?? "one-time or not stated"}`,
-        c.amount.sourceIds.join(", "),
+        `${c.label}: ${c.amount.value ?? c.amount.state} ${c.currency.value ?? "currency not stated"}; applies to ${c.appliesTo}; ${c.billingPeriod ?? "one-time or not stated"}${c.summaryProof ? " · Scope calculated from the quoted subtotal, charges and total for this basket only" : ""}`,
+        (c.summaryProof?.sourceIds ?? c.amount.sourceIds).join(", "),
       ]),
       ...q.items.flatMap((i) => [
         [

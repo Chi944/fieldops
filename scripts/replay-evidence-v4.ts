@@ -12,6 +12,7 @@ import { auditExtractionReadiness } from "../eval/readiness";
 import { fingerprint, readDevelopmentManifest, sourceFile, writeImmutableJson } from "./evaluate-development";
 import { auditFocusedQuotation } from "./audit-focused-development";
 
+const summary = process.argv.includes("--summary");
 const name = "groq-evidence-v3-2026-12-13", root = process.cwd();
 const directory = path.join(root, "eval/results/development", name);
 const sha = (value: Buffer | string) => createHash("sha256").update(value).digest("hex");
@@ -50,7 +51,7 @@ async function phase(label: "before" | "after", model: string, count: number) {
 async function replay() {
   assertDevelopmentEnvironment(process.env);
   const main = await phase("before", DEFAULT_MODEL, 12), preview = await phase("after", PREVIEW_MODEL, 2);
-  const current = () => fingerprint(root, "retain_valid_chunks_v1", "focused_fields_v4", { model: DEFAULT_MODEL });
+  const current = () => fingerprint(root, "retain_valid_chunks_v1", summary ? "focused_fields_v5" : "focused_fields_v4", { model: DEFAULT_MODEL });
   const configuration = await current();
   const manifest = await readDevelopmentManifest(root), documents = [];
   let previewDecoded = 0;
@@ -70,6 +71,12 @@ async function replay() {
       void _notes;
       return { status: q.status, scores: Object.fromEntries(EXTRACTION_METRICS.map(k => [k, score[k]])),
         readiness, alignedCharges: chargeAlignment.coverage, references: audit.fieldReferences, costGuard: audit.costGuard,
+        ...(summary ? {
+          openIssues: q.issues.filter(i => !i.resolved).map(i => i.code),
+          reconciledCharges: q.charges.filter(c => !!c.summaryProof).length,
+          linkedNotices: q.attributes.filter(a => a.key === "documentNotice").flatMap(a => a.value.sourceIds).length,
+          taxExclusiveLines: q.items.filter(i => i.taxBasis === "exclusive").length,
+        } : {}),
         descriptions: q.items.filter(i => i.description.state === "value").length,
         unknownScopes: q.charges.filter(c => c.appliesTo === "unknown").length,
         linkedDeliveryExclusions: q.charges.filter(c => c.kind === "shipping" && c.amount.state === "not_stated" && c.amount.sourceIds.length).length,
@@ -77,12 +84,12 @@ async function replay() {
     }
     const before = summarize(JSON.parse(bytes.toString()));
     for (const k of EXTRACTION_METRICS) if (JSON.stringify(before.scores[k]) !== JSON.stringify(measurement.score[k])) throw new Error("Frozen score changed.");
-    const after = await extractQuotation(parsed, { extractionTransport: "focused_fields_v4", chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1,
+    const after = await extractQuotation(parsed, { extractionTransport: summary ? "focused_fields_v5" : "focused_fields_v4", chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1,
       request: async input => {
         const historical = { ...input, transport: "quotation-v11" as const };
         const key = aiRequestKey(historical, DEFAULT_MODEL), secondary = aiRequestKey(historical, PREVIEW_MODEL);
         const r = main.receipts.get(key), other = preview.receipts.get(secondary);
-        if (!r || r.documentId !== id || input.transport !== "quotation-v12") throw new Error("Request fingerprint mismatch.");
+        if (!r || r.documentId !== id || input.transport !== (summary ? "quotation-v13" : "quotation-v12")) throw new Error("Request fingerprint mismatch.");
         if (other && other.documentId === id) {
           try { compactExtractionRequest(input).restore(structuredClone(other.result.data)); previewDecoded++; }
           catch { /* An invalid preview response receives no credit. */ }
@@ -102,7 +109,7 @@ async function replay() {
   const report = { mode: "offline_development_replay", providerCalls: 0, heldoutReads: 0,
     primary: main.provenance, preview: { ...preview.provenance, previewDecoded, scope: "Decoder only. No document or ranking credit." },
     configurationSha256: configuration.sha256, scriptSha256: sha(await exact(fileURLToPath(import.meta.url))), documents };
-  if (process.argv[2] === "--publish") await writeImmutableJson(path.join(directory, "offline-replay-v4.json"), report);
+  if (process.argv.includes("--publish")) await writeImmutableJson(path.join(directory, summary ? "offline-replay-v5.json" : "offline-replay-v4.json"), report);
   console.log(JSON.stringify(report));
 }
 replay().catch(error => { console.error(error instanceof SyntaxError ? "Malformed response." : error instanceof Error ? error.message : "Replay failed."); process.exitCode = 1; });

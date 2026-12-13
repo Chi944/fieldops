@@ -1,0 +1,788 @@
+{
+  "mode": "offline_development_replay",
+  "providerCalls": 0,
+  "heldoutReads": 0,
+  "primary": {
+    "report": "23314e43b696bd096106f9517dc9dd24e9636270c957294cd937601f99997753",
+    "receipts": [
+      "5ea912d038223f95f57925fc7179e00cdfd1b3736df5bcf3f1a25196b605d495",
+      "21b4fbb9f9c47190d758c161f687d3aa3e6bd9b9c9d5caa4681f5c95b2104c66",
+      "d7fdf921eb33a1a9920334a4c340dcc6ca33027bd8c30871340c107e492bf97b",
+      "f27c37bdb62f905b49cbf180c0f37c9d6474d1d2cc6c58696f6dafadd5c6148d",
+      "9a9eaaf9206d9168c1cea545d481bdb181d0977222ab06d94ee2b08435fd57ee",
+      "cad253030b8c68ae2fb9d7bfaba8832e551ef9899e59c0b151ddbff2e2809d95",
+      "395d8c99905220bc6c6c6f0c60124b6fe53bdc9091bf8edfbc64affd962d444f",
+      "62945329ae4658ba3fbf5bbfd63efa2e3bc18efe0477dc3b3910b5af8fd91af6",
+      "1a11a643a7df12eb60693a7f5ec654247f580fdc039bc74a0bb896a7176fcd96",
+      "abe69580b0ea25e17c38567f7473f9ce7b6a951b2eccd3c672fc8ac0c18ffd7b",
+      "d6b2b1315dbc489cc4b950f89c686405bd49ff0858c03060b5d8e083780b8d64",
+      "2257be083bb8d7c2c79ae4c27cd4fd88111305a7ab6aa3febd23bdb5e2d58c1f"
+    ]
+  },
+  "preview": {
+    "report": "b9c7bf7fff3268a82612cd2ee9a6e55fed1706616b0dc28080e37b141d183985",
+    "receipts": [
+      "dd37f80c0616d8fcec912923de72554a1d682623af6d83826680758c13c84fd1",
+      "dfade784ece72ade970b7ec682f7f4c0b8a20a36f94be4f5c9a5597cd6343b47"
+    ],
+    "previewDecoded": 1,
+    "scope": "Decoder only. No document or ranking credit."
+  },
+  "configurationSha256": "6656d148b50d81f6f75c8c0267a2e24403fe44cf5fd8589d2ddcfbee5c13d29e",
+  "scriptSha256": "0bda154650479b1a46b62fb557d8208169b18b6fcb58059d05570715bd6ea412",
+  "documents": [
+    {
+      "id": "industrial-1",
+      "before": {
+        "status": "partial",
+        "scores": {
+          "statedFieldAccuracy": {
+            "numerator": 32,
+            "denominator": 46,
+            "value": 0.6956521739130435
+          },
+          "criticalFieldAccuracy": {
+            "numerator": 29,
+            "denominator": 43,
+            "value": 0.6744186046511628
+          },
+          "annotatedMissingStateAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "lineItemPrecision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1
+          },
+          "lineItemRecall": {
+            "numerator": 4,
+            "denominator": 6,
+            "value": 0.6666666666666666
+          },
+          "annotatedReviewSignalRecall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "sourceReferenceResolvability": {
+            "numerator": 32,
+            "denominator": 32,
+            "value": 1
+          },
+          "correctFieldLocationAgreement": {
+            "numerator": 32,
+            "denominator": 32,
+            "value": 1
+          }
+        },
+        "readiness": {
+          "version": "fieldops-readiness-4",
+          "passesSelectedAnnotationGate": false,
+          "applicationReady": false,
+          "parserComplete": true,
+          "fullItemRecall": {
+            "numerator": 4,
+            "denominator": 6,
+            "value": 0.6666666666666666
+          },
+          "completeExpectedItems": {
+            "numerator": 4,
+            "denominator": 6,
+            "value": 0.6666666666666666
+          },
+          "correctCriticalStatedFields": {
+            "numerator": 29,
+            "denominator": 43,
+            "value": 0.6744186046511628
+          },
+          "evidenceBackedCriticalStatedFields": {
+            "numerator": 29,
+            "denominator": 43,
+            "value": 0.6744186046511628
+          },
+          "correctCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "sourceLinkedCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unverifiedCriticalNonValueStates": 0,
+          "allFieldReferenceResolvability": {
+            "numerator": 55,
+            "denominator": 55,
+            "value": 1
+          },
+          "unsourcedStatedFields": 0,
+          "extraOrUnalignedItems": 0,
+          "unresolvedBlockingIssues": 10,
+          "originalSourcesPreserved": true
+        },
+        "alignedCharges": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "references": {
+          "inspectedFieldObjectsIncludingDefaults": 98,
+          "statedFields": 55,
+          "references": 55,
+          "resolvable": 55,
+          "allResolvable": true,
+          "statedFieldsWithoutReferences": 0
+        },
+        "costGuard": {
+          "unresolvedCoverageOrEvidenceIssues": 10,
+          "retainedValuesChecked": 4,
+          "explicitlyCoverageBlockedValues": 4,
+          "costRecommendations": 0,
+          "passes": true,
+          "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+        },
+        "openIssues": [
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "total_mismatch"
+        ],
+        "reconciledCharges": 0,
+        "linkedNotices": 0,
+        "taxExclusiveLines": 0,
+        "descriptions": 4,
+        "unknownScopes": 0,
+        "linkedDeliveryExclusions": 0,
+        "unaccountedSources": 9
+      },
+      "after": {
+        "status": "ready",
+        "scores": {
+          "statedFieldAccuracy": {
+            "numerator": 46,
+            "denominator": 46,
+            "value": 1
+          },
+          "criticalFieldAccuracy": {
+            "numerator": 43,
+            "denominator": 43,
+            "value": 1
+          },
+          "annotatedMissingStateAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "lineItemPrecision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "lineItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "annotatedReviewSignalRecall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "sourceReferenceResolvability": {
+            "numerator": 46,
+            "denominator": 46,
+            "value": 1
+          },
+          "correctFieldLocationAgreement": {
+            "numerator": 46,
+            "denominator": 46,
+            "value": 1
+          }
+        },
+        "readiness": {
+          "version": "fieldops-readiness-4",
+          "passesSelectedAnnotationGate": true,
+          "applicationReady": true,
+          "parserComplete": true,
+          "fullItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeExpectedItems": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "correctCriticalStatedFields": {
+            "numerator": 43,
+            "denominator": 43,
+            "value": 1
+          },
+          "evidenceBackedCriticalStatedFields": {
+            "numerator": 43,
+            "denominator": 43,
+            "value": 1
+          },
+          "correctCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "sourceLinkedCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unverifiedCriticalNonValueStates": 0,
+          "allFieldReferenceResolvability": {
+            "numerator": 77,
+            "denominator": 77,
+            "value": 1
+          },
+          "unsourcedStatedFields": 0,
+          "extraOrUnalignedItems": 0,
+          "unresolvedBlockingIssues": 0,
+          "originalSourcesPreserved": true
+        },
+        "alignedCharges": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "references": {
+          "inspectedFieldObjectsIncludingDefaults": 134,
+          "statedFields": 76,
+          "references": 77,
+          "resolvable": 77,
+          "allResolvable": true,
+          "statedFieldsWithoutReferences": 0
+        },
+        "costGuard": {
+          "unresolvedCoverageOrEvidenceIssues": 0,
+          "retainedValuesChecked": 6,
+          "explicitlyCoverageBlockedValues": 0,
+          "costRecommendations": 0,
+          "passes": null,
+          "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+        },
+        "openIssues": [],
+        "reconciledCharges": 2,
+        "linkedNotices": 2,
+        "taxExclusiveLines": 6,
+        "descriptions": 6,
+        "unknownScopes": 0,
+        "linkedDeliveryExclusions": 0,
+        "unaccountedSources": 0
+      }
+    },
+    {
+      "id": "translation-2",
+      "before": {
+        "status": "partial",
+        "scores": {
+          "statedFieldAccuracy": {
+            "numerator": 48,
+            "denominator": 48,
+            "value": 1
+          },
+          "criticalFieldAccuracy": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "annotatedMissingStateAccuracy": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "lineItemPrecision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "lineItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "annotatedReviewSignalRecall": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "sourceReferenceResolvability": {
+            "numerator": 49,
+            "denominator": 49,
+            "value": 1
+          },
+          "correctFieldLocationAgreement": {
+            "numerator": 48,
+            "denominator": 49,
+            "value": 0.9795918367346939
+          }
+        },
+        "readiness": {
+          "version": "fieldops-readiness-4",
+          "passesSelectedAnnotationGate": false,
+          "applicationReady": false,
+          "parserComplete": true,
+          "fullItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeExpectedItems": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "correctCriticalStatedFields": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "evidenceBackedCriticalStatedFields": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "correctCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "sourceLinkedCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "unverifiedCriticalNonValueStates": 0,
+          "allFieldReferenceResolvability": {
+            "numerator": 68,
+            "denominator": 68,
+            "value": 1
+          },
+          "unsourcedStatedFields": 0,
+          "extraOrUnalignedItems": 0,
+          "unresolvedBlockingIssues": 2,
+          "originalSourcesPreserved": true
+        },
+        "alignedCharges": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "references": {
+          "inspectedFieldObjectsIncludingDefaults": 122,
+          "statedFields": 67,
+          "references": 68,
+          "resolvable": 68,
+          "allResolvable": true,
+          "statedFieldsWithoutReferences": 0
+        },
+        "costGuard": {
+          "unresolvedCoverageOrEvidenceIssues": 2,
+          "retainedValuesChecked": 6,
+          "explicitlyCoverageBlockedValues": 6,
+          "costRecommendations": 0,
+          "passes": true,
+          "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+        },
+        "openIssues": [
+          "incomplete_extraction",
+          "incomplete_extraction",
+          "missing_field",
+          "missing_field"
+        ],
+        "reconciledCharges": 0,
+        "linkedNotices": 0,
+        "taxExclusiveLines": 0,
+        "descriptions": 4,
+        "unknownScopes": 0,
+        "linkedDeliveryExclusions": 0,
+        "unaccountedSources": 3
+      },
+      "after": {
+        "status": "ready",
+        "scores": {
+          "statedFieldAccuracy": {
+            "numerator": 48,
+            "denominator": 48,
+            "value": 1
+          },
+          "criticalFieldAccuracy": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "annotatedMissingStateAccuracy": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "lineItemPrecision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "lineItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "annotatedReviewSignalRecall": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "sourceReferenceResolvability": {
+            "numerator": 49,
+            "denominator": 49,
+            "value": 1
+          },
+          "correctFieldLocationAgreement": {
+            "numerator": 48,
+            "denominator": 49,
+            "value": 0.9795918367346939
+          }
+        },
+        "readiness": {
+          "version": "fieldops-readiness-4",
+          "passesSelectedAnnotationGate": true,
+          "applicationReady": true,
+          "parserComplete": true,
+          "fullItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeExpectedItems": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "correctCriticalStatedFields": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "evidenceBackedCriticalStatedFields": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "correctCriticalNonValueStates": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "sourceLinkedCriticalNonValueStates": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "unverifiedCriticalNonValueStates": 0,
+          "allFieldReferenceResolvability": {
+            "numerator": 75,
+            "denominator": 75,
+            "value": 1
+          },
+          "unsourcedStatedFields": 0,
+          "extraOrUnalignedItems": 0,
+          "unresolvedBlockingIssues": 0,
+          "originalSourcesPreserved": true
+        },
+        "alignedCharges": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "references": {
+          "inspectedFieldObjectsIncludingDefaults": 126,
+          "statedFields": 73,
+          "references": 75,
+          "resolvable": 75,
+          "allResolvable": true,
+          "statedFieldsWithoutReferences": 0
+        },
+        "costGuard": {
+          "unresolvedCoverageOrEvidenceIssues": 0,
+          "retainedValuesChecked": 6,
+          "explicitlyCoverageBlockedValues": 0,
+          "costRecommendations": 0,
+          "passes": null,
+          "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+        },
+        "openIssues": [
+          "missing_field"
+        ],
+        "reconciledCharges": 1,
+        "linkedNotices": 1,
+        "taxExclusiveLines": 6,
+        "descriptions": 6,
+        "unknownScopes": 0,
+        "linkedDeliveryExclusions": 1,
+        "unaccountedSources": 0
+      }
+    },
+    {
+      "id": "office-2",
+      "before": {
+        "status": "partial",
+        "scores": {
+          "statedFieldAccuracy": {
+            "numerator": 44,
+            "denominator": 44,
+            "value": 1
+          },
+          "criticalFieldAccuracy": {
+            "numerator": 41,
+            "denominator": 41,
+            "value": 1
+          },
+          "annotatedMissingStateAccuracy": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "lineItemPrecision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "lineItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "annotatedReviewSignalRecall": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "sourceReferenceResolvability": {
+            "numerator": 45,
+            "denominator": 45,
+            "value": 1
+          },
+          "correctFieldLocationAgreement": {
+            "numerator": 38,
+            "denominator": 45,
+            "value": 0.8444444444444444
+          }
+        },
+        "readiness": {
+          "version": "fieldops-readiness-4",
+          "passesSelectedAnnotationGate": false,
+          "applicationReady": false,
+          "parserComplete": true,
+          "fullItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeExpectedItems": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0
+          },
+          "correctCriticalStatedFields": {
+            "numerator": 41,
+            "denominator": 41,
+            "value": 1
+          },
+          "evidenceBackedCriticalStatedFields": {
+            "numerator": 35,
+            "denominator": 41,
+            "value": 0.8536585365853658
+          },
+          "correctCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "sourceLinkedCriticalNonValueStates": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "unverifiedCriticalNonValueStates": 0,
+          "allFieldReferenceResolvability": {
+            "numerator": 64,
+            "denominator": 64,
+            "value": 1
+          },
+          "unsourcedStatedFields": 0,
+          "extraOrUnalignedItems": 0,
+          "unresolvedBlockingIssues": 2,
+          "originalSourcesPreserved": true
+        },
+        "alignedCharges": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "references": {
+          "inspectedFieldObjectsIncludingDefaults": 124,
+          "statedFields": 64,
+          "references": 64,
+          "resolvable": 64,
+          "allResolvable": true,
+          "statedFieldsWithoutReferences": 0
+        },
+        "costGuard": {
+          "unresolvedCoverageOrEvidenceIssues": 2,
+          "retainedValuesChecked": 6,
+          "explicitlyCoverageBlockedValues": 6,
+          "costRecommendations": 0,
+          "passes": true,
+          "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+        },
+        "openIssues": [
+          "incomplete_extraction",
+          "incomplete_extraction"
+        ],
+        "reconciledCharges": 0,
+        "linkedNotices": 0,
+        "taxExclusiveLines": 0,
+        "descriptions": 6,
+        "unknownScopes": 0,
+        "linkedDeliveryExclusions": 0,
+        "unaccountedSources": 12
+      },
+      "after": {
+        "status": "ready",
+        "scores": {
+          "statedFieldAccuracy": {
+            "numerator": 44,
+            "denominator": 44,
+            "value": 1
+          },
+          "criticalFieldAccuracy": {
+            "numerator": 41,
+            "denominator": 41,
+            "value": 1
+          },
+          "annotatedMissingStateAccuracy": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "lineItemPrecision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "lineItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "annotatedReviewSignalRecall": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0
+          },
+          "sourceReferenceResolvability": {
+            "numerator": 51,
+            "denominator": 51,
+            "value": 1
+          },
+          "correctFieldLocationAgreement": {
+            "numerator": 44,
+            "denominator": 45,
+            "value": 0.9777777777777777
+          }
+        },
+        "readiness": {
+          "version": "fieldops-readiness-4",
+          "passesSelectedAnnotationGate": true,
+          "applicationReady": true,
+          "parserComplete": true,
+          "fullItemRecall": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "completeExpectedItems": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1
+          },
+          "correctCriticalStatedFields": {
+            "numerator": 41,
+            "denominator": 41,
+            "value": 1
+          },
+          "evidenceBackedCriticalStatedFields": {
+            "numerator": 41,
+            "denominator": 41,
+            "value": 1
+          },
+          "correctCriticalNonValueStates": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "sourceLinkedCriticalNonValueStates": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1
+          },
+          "unverifiedCriticalNonValueStates": 0,
+          "allFieldReferenceResolvability": {
+            "numerator": 72,
+            "denominator": 72,
+            "value": 1
+          },
+          "unsourcedStatedFields": 0,
+          "extraOrUnalignedItems": 0,
+          "unresolvedBlockingIssues": 0,
+          "originalSourcesPreserved": true
+        },
+        "alignedCharges": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "references": {
+          "inspectedFieldObjectsIncludingDefaults": 126,
+          "statedFields": 65,
+          "references": 72,
+          "resolvable": 72,
+          "allResolvable": true,
+          "statedFieldsWithoutReferences": 0
+        },
+        "costGuard": {
+          "unresolvedCoverageOrEvidenceIssues": 0,
+          "retainedValuesChecked": 6,
+          "explicitlyCoverageBlockedValues": 0,
+          "costRecommendations": 0,
+          "passes": null,
+          "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+        },
+        "openIssues": [
+          "missing_field"
+        ],
+        "reconciledCharges": 1,
+        "linkedNotices": 0,
+        "taxExclusiveLines": 6,
+        "descriptions": 6,
+        "unknownScopes": 0,
+        "linkedDeliveryExclusions": 1,
+        "unaccountedSources": 0
+      }
+    }
+  ]
+}

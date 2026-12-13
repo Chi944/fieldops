@@ -21,7 +21,7 @@ import {
   ReviewIssue,
   field,
 } from "@/lib/domain/types";
-import { resolveCorrectableField } from "@/lib/domain/corrections";
+import { invalidateSummaryProofs, resolveCorrectableField } from "@/lib/domain/corrections";
 import { proposeMatches } from "@/lib/domain/matching";
 import { api, lastCorrection, useWorkspace } from "./context";
 import {
@@ -540,7 +540,7 @@ export function ReviewScreen({
                   )}
                   {!charge.itemId && charge.appliesTo !== "item" && renderField(
                     `charges.${charge.id}.appliesTo`,
-                    "Charge scope",
+                    charge.summaryProof ? "Charge scope (calculated from quoted totals)" : "Charge scope",
                     lastCorrection(comparison.corrections, quotation.id, `charges.${charge.id}.appliesTo`)?.after ??
                       resolveCorrectableField(quotation, `charges.${charge.id}.appliesTo`),
                   )}
@@ -554,6 +554,11 @@ export function ReviewScreen({
               <ChevronDown size={16} />
             </summary>
             <div className="review-fields">
+              {quotation.attributes.map((attribute, index) =>
+                attribute.key === "documentNotice" ? renderField(
+                  `attributes.${index}.value`, "Document notice", attribute.value,
+                ) : null,
+              )}
               {Object.entries(quotation.terms).map(([key, value]) =>
                 renderField(
                   `terms.${key}`,
@@ -867,9 +872,9 @@ export function ReviewScreen({
                     };
                 }
                 const next = structuredClone(comparison);
-                next.quotations
-                  .find((q) => q.id === quotation.id)!
-                  .items.push(item);
+                const updated = next.quotations.find((q) => q.id === quotation.id)!;
+                updated.items.push(item);
+                invalidateSummaryProofs(updated);
                 next.groups = proposeMatches(next.quotations);
                 next.corrections.push({
                   id: crypto.randomUUID(),

@@ -31,7 +31,7 @@ export interface QuoteItem {
   leadTime: FieldValue; taxRate: FieldValue; taxBasis: "inclusive" | "exclusive" | "not_stated";
   tiers: PriceTier[]; discount: Discount | null; attributes: Attribute[]; sourceIds: string[];
 }
-export interface Charge { id: string; label: string; kind: "shipping" | "tax" | "setup" | "recurring" | "other" | "discount"; amount: FieldValue; currency: FieldValue; appliesTo: "quotation" | "item" | "unknown"; itemId?: string; billingPeriod?: string; }
+export interface Charge { id: string; label: string; kind: "shipping" | "tax" | "setup" | "recurring" | "other" | "discount"; amount: FieldValue; currency: FieldValue; appliesTo: "quotation" | "item" | "unknown"; itemId?: string; billingPeriod?: string; summaryProof?: { sourceIds: string[]; inputPaths: string[]; version: "quoted-summary-1" }; }
 export interface CommercialTerms { validity: FieldValue; availability: FieldValue; leadTime: FieldValue; delivery: FieldValue; payment: FieldValue; warranty: FieldValue; exclusions: FieldValue; notes: FieldValue; }
 export type IssueCode = "missing_field" | "ambiguous_value" | "amount_mismatch" | "total_mismatch" | "incomplete_extraction" | "unreadable" | "unsupported" | "formula_unavailable" | "conflicting_specification" | "unverified_evidence" | "scope_mismatch" | "duplicate" | "quota";
 export interface ReviewIssue { id: string; code: IssueCode; severity: "error" | "warning" | "info"; message: string; documentId: string; itemId?: string; fieldPath?: string; sourceIds: string[]; resolved: boolean; resolution?: string; }

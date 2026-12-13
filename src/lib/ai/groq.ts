@@ -11,8 +11,8 @@ import { strictSchema } from "./schema";
 import { AIUnavailableError, ProcessingError, bounded, checkCancelled, type ProcessingErrorCode, type ProgressOptions } from "../processing/errors";
 
 export type ChunkFailurePolicy = "reject_document" | "retain_valid_chunks_v1";
-export type ExtractionTransport = "legacy_v5" | "typed_fields_v1" | "typed_fields_v2" | "fact_ledger_v1" | "focused_fields_v1" | "focused_fields_v2" | "focused_fields_v3" | "focused_fields_v4";
-export interface AIRequest { purpose: "extraction" | "matching" | "explanation"; schema: Record<string, unknown>; system: string; user: string; maxOutputTokens: number; transport?: "quotation-v4" | "quotation-v5" | "quotation-v6" | "quotation-v7" | "quotation-v8" | "quotation-v9" | "quotation-v10" | "quotation-v11" | "quotation-v12"; chunkFailurePolicy?: ChunkFailurePolicy; }
+export type ExtractionTransport = "legacy_v5" | "typed_fields_v1" | "typed_fields_v2" | "fact_ledger_v1" | "focused_fields_v1" | "focused_fields_v2" | "focused_fields_v3" | "focused_fields_v4" | "focused_fields_v5";
+export interface AIRequest { purpose: "extraction" | "matching" | "explanation"; schema: Record<string, unknown>; system: string; user: string; maxOutputTokens: number; transport?: "quotation-v4" | "quotation-v5" | "quotation-v6" | "quotation-v7" | "quotation-v8" | "quotation-v9" | "quotation-v10" | "quotation-v11" | "quotation-v12" | "quotation-v13"; chunkFailurePolicy?: ChunkFailurePolicy; }
 export interface AIResult { data: unknown; model: string; inputTokens: number; outputTokens: number; elapsedMs: number; costUsd: string | null; finishReason?: string; usageAvailable?: boolean; contentCharacters?: number; reasoningCharacters?: number; rejectedAt?: "transport"; providerError?: { code: string; message: string | null }; }
 export type AIRequestFunction = (request: AIRequest, options?: { signal?: AbortSignal }) => Promise<AIResult>;
 export interface AICheckpoint {
@@ -156,7 +156,7 @@ export function compactExtractionRequest(request: AIRequest): { request: AIReque
   const typedTransport = request.transport === "quotation-v6";
   const partitionedTransport = request.transport === "quotation-v7";
   const factTransport = request.transport === "quotation-v8";
-  const recover = request.transport === "quotation-v12";
+  const recover = request.transport === "quotation-v12" || request.transport === "quotation-v13";
   const evidenceOnly = request.transport === "quotation-v11" || recover;
   const focusedContract = request.transport === "quotation-v10" || evidenceOnly;
   const focusedTransport = request.transport === "quotation-v9" || focusedContract;
