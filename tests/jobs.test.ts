@@ -40,16 +40,16 @@ async function seed(processingMode: ProcessingMode = "parse_only") {
 }
 
 describe("persisted parser-only processing", () => {
-  it("journals rejected injected AI responses privately without replaying them, and fences stale diagnostic writes", async () => {
+  it.each(["focused_fields_v3", "focused_fields_v4"])("journals rejected %s responses privately without replaying them and fences stale diagnostic writes", async transport => {
     vi.stubEnv("FIELDOPS_PROCESSING_MODE", "ai"); vi.stubEnv("GROQ_API_KEY", "synthetic-test-key-never-sent");
     vi.stubEnv("GROQ_FREE_TIER_CONFIRMED", "true"); vi.stubEnv("GROQ_ZDR_CONFIRMED", "true"); vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-120b");
-    vi.stubEnv("FIELDOPS_EXTRACTION_TRANSPORT", "focused_fields_v3");
+    vi.stubEnv("FIELDOPS_EXTRACTION_TRANSPORT", transport);
     const log = vi.spyOn(console, "info").mockImplementation(() => {});
     const { document, run } = await seed("ai");
     const result: AIResult = { data: { privateSyntheticMarker: "synthetic-rejected-quotation-response" }, model: "synthetic-transport", inputTokens: 10, outputTokens: 5, elapsedMs: 2, costUsd: "0" };
     let reject!: NonNullable<AICheckpoint["reject"]>;
     ai.extractQuotation.mockImplementationOnce(async (_parsed, options) => {
-      expect(options).toMatchObject({ extractionTransport: "focused_fields_v3", chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 });
+      expect(options).toMatchObject({ extractionTransport: transport, chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 });
       reject = options!.checkpoint!.reject!;
       await reject("synthetic-request-key", result, "invalid_output", { cached: false });
       throw new ProcessingError("invalid_output", "The injected quotation fields were invalid.");

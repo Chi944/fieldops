@@ -176,11 +176,13 @@ export function ReviewScreen({
       </div>
     </div>
   );
-  const metadataOptions = editing?.path.endsWith(".taxBasis")
-    ? ["not_stated", "exclusive", "inclusive"]
-    : editing?.path.endsWith(".kind")
-      ? ["goods", "service", "mixed", "unknown"]
-      : null;
+  const metadataOptions = editing?.path.endsWith(".appliesTo")
+    ? ["unknown", "quotation"]
+    : editing?.path.endsWith(".taxBasis")
+      ? ["not_stated", "exclusive", "inclusive"]
+      : editing?.path.endsWith(".kind")
+        ? ["goods", "service", "mixed", "unknown"]
+        : null;
   const filteredItems = onlyIssues
     ? quotation.items.filter(
         (i) =>
@@ -535,6 +537,12 @@ export function ReviewScreen({
                     `charges.${charge.id}.currency`,
                     "Charge currency",
                     charge.currency,
+                  )}
+                  {!charge.itemId && charge.appliesTo !== "item" && renderField(
+                    `charges.${charge.id}.appliesTo`,
+                    "Charge scope",
+                    lastCorrection(comparison.corrections, quotation.id, `charges.${charge.id}.appliesTo`)?.after ??
+                      resolveCorrectableField(quotation, `charges.${charge.id}.appliesTo`),
                   )}
                 </div>
               ))}

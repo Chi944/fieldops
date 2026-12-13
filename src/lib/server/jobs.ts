@@ -74,9 +74,9 @@ export async function executeRun(repository: Repository, id: string): Promise<vo
     const { extractQuotation } = await import("@/lib/ai");
     // Opt in only after validation. The stored run mode and configuration
     // checks above always take precedence over the choice of transport.
-    const candidate = process.env.FIELDOPS_EXTRACTION_TRANSPORT === "focused_fields_v3";
+    const candidate = process.env.FIELDOPS_EXTRACTION_TRANSPORT;
     const quotation = await extractQuotation(parsed, { signal: controller.signal, extractionVersion: run.extractionVersion,
-      ...(candidate ? { extractionTransport: "focused_fields_v3", chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 } : {}),
+      ...(candidate === "focused_fields_v3" || candidate === "focused_fields_v4" ? { extractionTransport: candidate, chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 } : {}),
       checkpoint: {
         get: async (key) => await repository.getCheckpoint(document.id, key) as import("@/lib/ai").AIResult | null,
         set: async (key, value) => { if (run) await repository.saveCheckpoint(run, key, value); },

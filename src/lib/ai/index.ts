@@ -17,6 +17,7 @@ import { extractionChunks, extractionContext, pricedRow, sourceRecord } from "./
 import { planFocusedExtraction, focusedExtractionWireSchema, focusedProviderSchema, focusedExtractionInstruction } from "./focused-transport";
 import { focusedContractWireSchema, focusedContractInstruction, focusedBillingRequiresReview } from "./focused-contract";
 import { recoverSupplierHeader } from "./supplier-header";
+import { recoverItemEvidence, recoverCommercialEvidence, checkChargeEvidence } from "./evidence-recovery";
 import { normalizeWrittenDate } from "./dates";
 export { extractionChunks, extractionContext } from "./chunks";
 export * from "./groq";
@@ -134,7 +135,8 @@ export async function extractQuotation(parsed: ParsedDocument, options: AIOption
   if (!parsed.sources.length) throw new ProcessingError("unreadable", "There is no readable source text to extract. Upload a clearer quotation or paste the text.");
   if (parsed.sources.some(source => source.documentId !== parsed.documentId) || new Set(parsed.sources.map(source => source.id)).size !== parsed.sources.length) throw new ProcessingError("invalid_evidence", "Source ownership or source identifiers are invalid.");
   let quotation = { ...emptyQuotation(parsed.documentId, parsed.filename), ...parsed, extractionVersion: options.extractionVersion ?? 1, status: "extracting" as const, isDemo: false } as Quotation;
-  const evidenceOnly = options.extractionTransport === "focused_fields_v3";
+  const recover = options.extractionTransport === "focused_fields_v4";
+  const evidenceOnly = options.extractionTransport === "focused_fields_v3" || recover;
   const focusedContract = options.extractionTransport === "focused_fields_v2" || evidenceOnly;
   const focusedTransport = options.extractionTransport === "focused_fields_v1" || focusedContract;
   const tasks = focusedTransport ? planFocusedExtraction(parsed) : extractionChunks(parsed).map(sources => ({ sources, context: extractionContext(parsed, sources), kind: "document" as const, slots: [], structuralHeaderIds: [] }));
@@ -153,7 +155,7 @@ export async function extractQuotation(parsed: ParsedDocument, options: AIOption
       const requestSchema = focusedTransport ? focusedProviderSchema((focusedContract ? focusedContractWireSchema : focusedExtractionWireSchema)(task.kind, task.slots.map(slot => slot.id), knownIds, evidenceOnly)) : factTransport ? factProviderSchema(factExtractionWireSchemaForTargets(targetIds, knownIds)) : partitionedTransport ? typedProviderSchema(partitionedExtractionWireSchemaForTargets(targetIds, knownIds)) : typedTransport ? typedProviderSchema(typedExtractionWireSchemaForTargets(targetIds, knownIds)) : strictSchema(extractionSchema);
       const slotBySource = new Map(task.slots.flatMap(slot => slot.sourceIds.map(id => [id, slot.id] as const)));
       const structuralHeaders = new Set(task.structuralHeaderIds);
-      const accepted = await requestAI({ purpose: "extraction", transport: evidenceOnly ? "quotation-v11" : focusedContract ? "quotation-v10" : focusedTransport ? "quotation-v9" : factTransport ? "quotation-v8" : partitionedTransport ? "quotation-v7" : typedTransport ? "quotation-v6" : "quotation-v5", ...(retainValid ? { chunkFailurePolicy: "retain_valid_chunks_v1" as const } : {}), schema: requestSchema, system: focusedTransport ? (focusedContract ? focusedContractInstruction : focusedExtractionInstruction)(task.kind, evidenceOnly) : factTransport ? factExtractionInstruction : partitionedTransport ? partitionedExtractionInstruction : typedTransport ? typedExtractionInstruction : extractionInstruction,
+      const accepted = await requestAI({ purpose: "extraction", transport: recover ? "quotation-v12" : evidenceOnly ? "quotation-v11" : focusedContract ? "quotation-v10" : focusedTransport ? "quotation-v9" : factTransport ? "quotation-v8" : partitionedTransport ? "quotation-v7" : typedTransport ? "quotation-v6" : "quotation-v5", ...(retainValid ? { chunkFailurePolicy: "retain_valid_chunks_v1" as const } : {}), schema: requestSchema, system: focusedTransport ? (focusedContract ? focusedContractInstruction : focusedExtractionInstruction)(task.kind, evidenceOnly) : factTransport ? factExtractionInstruction : partitionedTransport ? partitionedExtractionInstruction : typedTransport ? typedExtractionInstruction : extractionInstruction,
         user: JSON.stringify({ document: parsed.documentId, section: index + 1, totalSections: tasks.length, ...(focusedTransport ? { task: task.kind } : {}), sources: targets.map(source => ({ ...sourceRecord(source), ...(slotBySource.has(source.id) ? { slot: slotBySource.get(source.id) } : {}), ...(structuralHeaders.has(source.id) ? { structuralHeader: true } : {}) })), context: context.map(sourceRecord) }), maxOutputTokens: focusedTransport ? task.kind === "document" ? 3000 : 2400 : 3600 }, options, result => {
         const validated = extractionSchema.safeParse(result.data);
         if (!validated.success) throw new ProcessingError("invalid_output", "The model output failed the quotation schema. The result was rejected; retry this file.");
@@ -161,7 +163,7 @@ export async function extractQuotation(parsed: ParsedDocument, options: AIOption
         // state isolated so invalid cached responses cannot pollute a fresh retry.
         const candidate = structuredClone(quotation);
         integrateChunk(candidate, validated.data, sourceMap, focusedTransport ? new Set(targetIds) : undefined, focusedContract,
-          evidenceOnly && task.kind === "document" ? targets : undefined);
+          evidenceOnly && task.kind === "document" ? targets : undefined, recover ? targets : undefined);
         if (candidate.items.length > LIMITS.items) throw new ProcessingError("limit_exceeded", `This quotation exceeds ${LIMITS.items} line items. Split it into smaller comparisons.`);
         return { quotation: candidate, result };
       });
@@ -180,6 +182,7 @@ export async function extractQuotation(parsed: ParsedDocument, options: AIOption
   if (rejectedUsage.length) issue(quotation, "incomplete_extraction", "Some quotation sections were rejected. Blank fields are unconfirmed, not evidence that the supplier omitted them. Review the highlighted originals before relying on this partial interpretation.", [...new Set(rejectedSources)]);
   if (quotation.items.length > LIMITS.items) throw new ProcessingError("limit_exceeded", `This quotation exceeds ${LIMITS.items} line items. Split it into smaller comparisons.`);
   await progress(options, "reconciling", 85, "Checking evidence, source coverage, and supplier arithmetic");
+  if (recover) checkChargeEvidence(quotation, issue);
   quotation.issues.push(...extractionCompletenessIssues(quotation, parsed));
   for (const unit of parsed.manifest.units) if (unit.status === "failed" || unit.status === "unsupported") issue(quotation, "incomplete_extraction", `${unit.label}: ${unit.message ?? "Source content was not fully read."}`);
   for (const warning of parsed.manifest.warnings) {
@@ -202,7 +205,7 @@ export async function extractQuotation(parsed: ParsedDocument, options: AIOption
   return reconcileQuotation(quotation);
 }
 
-function integrateChunk(quotation: Quotation, chunk: ExtractedChunk, sources: Map<string, SourceSpan>, omissionTargets?: Set<string>, verifyBilling = false, headerTargets?: SourceSpan[]): void {
+function integrateChunk(quotation: Quotation, chunk: ExtractedChunk, sources: Map<string, SourceSpan>, omissionTargets?: Set<string>, verifyBilling = false, headerTargets?: SourceSpan[], recoveryTargets?: SourceSpan[]): void {
   const referenced = new Set<string>();
   function collect(value: unknown): void { if (!value || typeof value !== "object") return; for (const [key, child] of Object.entries(value)) { if (key === "sourceIds" && Array.isArray(child)) for (const id of child) { assertSources([id], sources); referenced.add(id); } else collect(child); } }
   collect({ supplier: chunk.supplier, quotation: chunk.quotation, terms: chunk.terms, items: chunk.items, charges: chunk.charges, attributes: chunk.attributes });
@@ -231,6 +234,7 @@ function integrateChunk(quotation: Quotation, chunk: ExtractedChunk, sources: Ma
     }
     const optionalText = candidate.fields.filter(field => (itemAttributeFieldKeys as readonly string[]).includes(field.key));
     applyFields(item as unknown as Record<string, unknown>, candidate.fields.filter(field => !(itemAttributeFieldKeys as readonly string[]).includes(field.key)), itemKeys, sources, quotation, `items.${item.id}.`);
+    if (recoveryTargets) recoverItemEvidence(item, recoveryTargets);
     if (verifyBilling && focusedBillingRequiresReview(item.billingBasis, sources)) issue(quotation, "unverified_evidence", "The billing assertion lacks clear supporting billing wording in its cited source. A unit or service description alone is insufficient; confirm the original billing basis before comparison.", item.billingBasis.sourceIds, `items.${item.id}.billingBasis`);
     // Unified transport metadata is normalized only for a defined relationship.
     // Its literal unit must pass the same source-excerpt validation as any field.
@@ -287,6 +291,7 @@ function integrateChunk(quotation: Quotation, chunk: ExtractedChunk, sources: Ma
     quotation.charges.push({ id: `charge-${identifier(`${quotation.documentId}:${charge.kind}:${ids.join(":")}`)}`, label: charge.label, kind: charge.kind, amount: (fields.amount as FieldValue | undefined) ?? empty.statedTotal, currency: (fields.currency as FieldValue | undefined) ?? empty.currency, appliesTo: charge.appliesTo, ...(itemId ? { itemId } : {}), ...(charge.billingPeriod ? { billingPeriod: charge.billingPeriod } : {}) });
   }
   quotation.attributes.push(...attributes(chunk.attributes, sources));
+  if (recoveryTargets) recoverCommercialEvidence(quotation, chunk, recoveryTargets, referenced);
   const covered = new Set<string>();
   for (const coverage of chunk.coverage) {
     if (!sources.has(coverage.sourceId) || covered.has(coverage.sourceId)) throw new ProcessingError("invalid_evidence", "The model returned invalid source coverage references.");

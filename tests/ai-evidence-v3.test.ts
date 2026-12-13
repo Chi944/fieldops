@@ -37,6 +37,30 @@ async function run(header: string, csv = false, supplied?: string, raw = supplie
 describe("package absence and explicit evidence", () => {
   const request: AIRequest = { purpose: "extraction", transport: "quotation-v11", system: "", schema: {}, maxOutputTokens: 2400,
     user: JSON.stringify({ task: "items", sources: [{ slot: "i1", id: "original", text: line + " | Packaging: N/A" }], context: [] }) };
+  it("v4 accepts a nested unit only in one owned count phrase", () => {
+    const restore = (text: string, unit = "tiles", excerpt = "6 tiles per pack", source = "s0") => {
+      const wire = compactExtractionRequest({ ...request, transport: "quotation-v12", user: JSON.stringify({
+        task: "items", sources: [{ slot: "i1", id: "original", text: line + " | " + text }], context: [{ id: "header", text }] }) });
+      return wire.restore({ items: { i1: { ...item("s0"), packageSize: [fact("6", source, excerpt)], packageUnit: [fact(unit, source)] } }, uncertainties: [] });
+    };
+    const text = "Package contents: 6 tiles per pack; whole packs only";
+    expect(restore(text)).toMatchObject({ items: [{ fields: expect.arrayContaining([expect.objectContaining({ key: "packageUnit", value: "tiles", raw: "tiles", sourceIds: ["original"] })]) }] });
+    expect(() => restore(text, "pack")).toThrow();
+    expect(() => restore(text, "tiles", "6 tiles per pack", "s1")).toThrow();
+    expect(() => restore(text, "tiles", "6 tiles per pack; whole packs only")).toThrow();
+    for (const line of ["6 tiles per pack; 12 tiles per box", "4-6 tiles per pack", "1 to 6 tiles per pack", "USD 6 tiles per pack", "16 tiles per pack", "not 6 tiles per pack", "6 tiles per pack or box"]) expect(() => restore(line)).toThrow();
+    expect(() => restore("6 USD per pack", "USD", "6 USD per pack")).toThrow();
+  });
+  it("v4 drops only a literal duplicate of an already typed minimum order", () => {
+    const minimum = "Minimum order: 4 hours";
+    const wire = compactExtractionRequest({ ...request, transport: "quotation-v12", user: JSON.stringify({
+      task: "items", sources: [{ slot: "i1", id: "original", text: line + " | " + minimum }], context: [] }) });
+    const data = (value: string) => ({ items: { i1: { ...item("s0"), minimumOrder: fact("4", "s0", minimum),
+      attributes: [{ key: "minimumOrder", type: "text", ...fact(value, "s0", minimum) }] } }, uncertainties: [] });
+    expect(wire.restore(data("4 hours"))).toMatchObject({ items: [{ fields: expect.arrayContaining([expect.objectContaining({ key: "minimumOrder", value: "4", raw: minimum })]), attributes: [] }] });
+    expect(() => wire.restore(data("5 hours"))).toThrow();
+    expect(() => wire.restore(data("4 days"))).toThrow();
+  });
   it("preserves explicit packaging and refuses an unrelated N/A or unit quantity", () => {
     const evidence = "Carton of 6 tiles";
     const body = JSON.parse(request.user);

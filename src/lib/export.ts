@@ -256,7 +256,7 @@ export async function comparisonWorkbook(
     comparison.quotations.flatMap((q) => [
       ...q.charges.map((c) => [
         q.filename,
-        c.itemId ?? "Quotation",
+        c.itemId ?? (c.appliesTo === "quotation" ? "Quotation" : "Unknown scope"),
         c.kind,
         `${c.label}: ${c.amount.value ?? c.amount.state} ${c.currency.value ?? "currency not stated"}; applies to ${c.appliesTo}; ${c.billingPeriod ?? "one-time or not stated"}`,
         c.amount.sourceIds.join(", "),
