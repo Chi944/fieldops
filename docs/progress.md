@@ -225,3 +225,11 @@
 
 - Ran the frozen development study manually, verified both fingerprints and finalized both phases and audits. [Measured results](groq-live-validation-2026-12-14.md) show 115/129 correct critical fields, 16/18 items and 0/3 complete GPT-OSS quotations. Supplier names matched and the CSV price alert cleared. The same-source package unit excerpt was too short for the decoder.
 - Qwen stopped on quota at dispatch three. Both reservations remain in the ledger. All 378 targeted tests passed. Hosted status confirmed parser-only processing after the run. No production settings changed.
+
+## 14 December 2026 — v4 evidence recovery
+
+- Added opt-in recovery for explicit package contents, redundant minimum orders, literal item labels, corroborating spreadsheet references and excluded delivery. Unsupported scope remains unknown. Buyers can record an audited scope correction. Workbook exports preserve unknown scope.
+- [Replayed the original responses](groq-evidence-v4.md) twice with identical results. Critical fields at expected locations improved from 109/129 to 129/129 and item recall from 16/18 to 18/18. Both explicitly unpriced delivery charges align with their sources. All three documents are still partial. Qwen decoded one of two responses. The other supplied the outer packaging unit as its contents.
+- Docker was initially unavailable. After startup all 623 tests passed across 73 files including six PostgreSQL concurrency tests. Both dependency audits, lint, type checking, the production build and all 10 browser tests passed. Confirmed the local AI configuration without sending a request.
+- Froze both v4 model fingerprints. The UTC day had zero remaining local allowance. Keep production parser-only and run the primary and preview phases on separate free days. No held-out tuning, new inference or paid fallback.
+- Both GitHub verification jobs and the Vercel preview passed before [PR 7](https://github.com/Chi944/fieldops/pull/7) merged.

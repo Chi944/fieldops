@@ -36,6 +36,8 @@ The synthetic acceptance data was then removed and verified: all nine originals 
 
 ## Remaining broad-release gates
 
+The [offline recovery study](groq-evidence-v4.md) recovered all 18 line items and 129 critical stated values at expected locations from saved development responses. All three quotations still require review. No fresh v4 inference or held-out validation is claimed.
+
 The [14 December follow-up](groq-live-validation-2026-12-14.md) reached 115/129 correct critical fields and 16/18 expected items with GPT-OSS. All three quotations were partial, both annotated review signals were missed and Qwen stopped on quota. Keep the invited pilot in parser-only mode.
 
 The [13 December test](groq-live-validation-2026-12-13.md) of the [typed item contract](groq-typed-contract-2026-09-23.md) reached 78.3% critical field accuracy and 77.8% item recall with GPT-OSS. All three quotations remained incomplete. Qwen stopped on a quota error before finishing the PDF. Production remains parser-only.
