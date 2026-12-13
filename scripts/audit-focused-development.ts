@@ -39,7 +39,7 @@ export function assertFocusedAuditReport(value: unknown, name: string, phase: "b
   const report = value as Report;
   if (!report || report.name !== name || report.phase !== phase || report.mode !== "live" || !report.configurationStableDuringRun
     || !Number.isFinite(Date.parse(report.startedAt)) || !Number.isFinite(Date.parse(report.measuredAt)) || Date.parse(report.measuredAt) < Date.parse(report.startedAt)
-    || report.configuration?.comparisonKind !== "model" || !["focused_fields_v1", "focused_fields_v2", "focused_fields_v3"].includes(report.configuration?.extractionTransport) || report.configuration?.chunkFailurePolicy !== "retain_valid_chunks_v1" || report.configuration?.maxTransportAttempts !== 1
+    || report.configuration?.comparisonKind !== "model" || !["focused_fields_v1", "focused_fields_v2", "focused_fields_v3", "focused_fields_v4"].includes(report.configuration?.extractionTransport) || report.configuration?.chunkFailurePolicy !== "retain_valid_chunks_v1" || report.configuration?.maxTransportAttempts !== 1
     || !["openai/gpt-oss-120b", "qwen/qwen3.8-27b"].includes(report.configuration?.model)
     || report.pair?.comparisonKind !== "model" || report.pair?.metricVersion !== MODEL_STUDY_METRIC_VERSION
     || JSON.stringify(report.pair?.selection?.map(document => document.id)) !== JSON.stringify(PAIRED_COHORT)

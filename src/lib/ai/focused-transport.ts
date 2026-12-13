@@ -30,7 +30,7 @@ function documentBoundary(row: SourceSpan[]): boolean {
 }
 
 /** Route exact page-start copies to document extraction; they remain substantive targets. */
-function repeatedPreamble(parsed: ParsedDocument): Set<string> {
+export function repeatedPreamble(parsed: ParsedDocument): Set<string> {
   const allRows = rows(parsed), firstItem = allRows.findIndex(row => anchor(row) || pricedRow(row));
   if (firstItem < 2 || allRows[0]?.[0]?.kind !== "pdf_text") return new Set();
   const preamble = allRows.slice(0, firstItem), firstPage = preamble[0][0].page;

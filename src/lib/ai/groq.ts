@@ -11,8 +11,8 @@ import { strictSchema } from "./schema";
 import { AIUnavailableError, ProcessingError, bounded, checkCancelled, type ProcessingErrorCode, type ProgressOptions } from "../processing/errors";
 
 export type ChunkFailurePolicy = "reject_document" | "retain_valid_chunks_v1";
-export type ExtractionTransport = "legacy_v5" | "typed_fields_v1" | "typed_fields_v2" | "fact_ledger_v1" | "focused_fields_v1" | "focused_fields_v2" | "focused_fields_v3";
-export interface AIRequest { purpose: "extraction" | "matching" | "explanation"; schema: Record<string, unknown>; system: string; user: string; maxOutputTokens: number; transport?: "quotation-v4" | "quotation-v5" | "quotation-v6" | "quotation-v7" | "quotation-v8" | "quotation-v9" | "quotation-v10" | "quotation-v11"; chunkFailurePolicy?: ChunkFailurePolicy; }
+export type ExtractionTransport = "legacy_v5" | "typed_fields_v1" | "typed_fields_v2" | "fact_ledger_v1" | "focused_fields_v1" | "focused_fields_v2" | "focused_fields_v3" | "focused_fields_v4";
+export interface AIRequest { purpose: "extraction" | "matching" | "explanation"; schema: Record<string, unknown>; system: string; user: string; maxOutputTokens: number; transport?: "quotation-v4" | "quotation-v5" | "quotation-v6" | "quotation-v7" | "quotation-v8" | "quotation-v9" | "quotation-v10" | "quotation-v11" | "quotation-v12"; chunkFailurePolicy?: ChunkFailurePolicy; }
 export interface AIResult { data: unknown; model: string; inputTokens: number; outputTokens: number; elapsedMs: number; costUsd: string | null; finishReason?: string; usageAvailable?: boolean; contentCharacters?: number; reasoningCharacters?: number; rejectedAt?: "transport"; providerError?: { code: string; message: string | null }; }
 export type AIRequestFunction = (request: AIRequest, options?: { signal?: AbortSignal }) => Promise<AIResult>;
 export interface AICheckpoint {
@@ -156,7 +156,8 @@ export function compactExtractionRequest(request: AIRequest): { request: AIReque
   const typedTransport = request.transport === "quotation-v6";
   const partitionedTransport = request.transport === "quotation-v7";
   const factTransport = request.transport === "quotation-v8";
-  const evidenceOnly = request.transport === "quotation-v11";
+  const recover = request.transport === "quotation-v12";
+  const evidenceOnly = request.transport === "quotation-v11" || recover;
   const focusedContract = request.transport === "quotation-v10" || evidenceOnly;
   const focusedTransport = request.transport === "quotation-v9" || focusedContract;
   if (focusedTransport && body.task !== "items" && body.task !== "document") throw new ProcessingError("invalid_output", "The focused extraction task kind is missing or invalid.");
@@ -171,7 +172,12 @@ export function compactExtractionRequest(request: AIRequest): { request: AIReque
   const schema = focusedTransport ? focusedProviderSchema((focusedContract ? focusedContractWireSchema : focusedExtractionWireSchema)(kind, slots.map(slot => slot.id), all.map(source => aliases.get(source.id)!), evidenceOnly)) : factTransport ? factProviderSchema(factExtractionWireSchemaForTargets(targets.map(source => aliases.get(source.id)!), all.map(source => aliases.get(source.id)!))) : partitionedTransport ? typedProviderSchema(partitionedExtractionWireSchemaForTargets(targets.map(source => aliases.get(source.id)!), all.map(source => aliases.get(source.id)!))) : typedTransport ? typedProviderSchema(typedExtractionWireSchemaForTargets(targets.map(source => aliases.get(source.id)!), all.map(source => aliases.get(source.id)!))) : quotationTransport ? strictSchema(extractionWireSchemaForTargets(targets.map(source => aliases.get(source.id)!))) : request.schema;
   return { request: { ...request, user, schema }, restore: data => {
     const restored = restore(data);
-    if (focusedTransport) return (focusedContract ? expandFocusedContract : expandFocusedExtraction)(restored, { kind, targetIds: targets.map(source => source.id), contextIds: context.map(source => source.id), slots, structuralHeaderIds }, evidenceOnly);
+    if (focusedTransport) {
+      const descriptor = { kind, targetIds: targets.map(source => source.id), contextIds: context.map(source => source.id), slots, structuralHeaderIds };
+      if (!focusedContract) return expandFocusedExtraction(restored, descriptor);
+      const evidence = recover ? new Map(targets.map(source => [source.id, typeof source.text === "string" ? source.text : ""])) : undefined;
+      return expandFocusedContract(restored, descriptor, evidenceOnly, evidence);
+    }
     if (factTransport) return expandFactExtraction(restored, targets.map(source => source.id), context.map(source => source.id));
     if (partitionedTransport) return expandPartitionedExtraction(restored, targets.map(source => source.id), context.map(source => source.id));
     if (typedTransport) return expandTypedExtraction(restored, targets.map(source => source.id), context.map(source => source.id));

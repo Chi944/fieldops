@@ -76,6 +76,7 @@ describe("offline focused contract diagnostics", () => {
     expect(parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v2"]).extractionTransport).toBe("focused_fields_v2");
     expect(() => parseDevelopmentOptions([...base, "--extraction-transport", "focused_fields_v3"])).toThrow();
     expect(parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v3"]).extractionTransport).toBe("focused_fields_v3");
-    expect(() => parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v4"])).toThrow();
+    expect(parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v4"]).extractionTransport).toBe("focused_fields_v4");
+    expect(() => parseDevelopmentOptions([...base, "--live", "--extraction-transport", "focused_fields_v5"])).toThrow();
   });
 });

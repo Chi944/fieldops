@@ -26,14 +26,29 @@ function metadata(root: unknown, path: string): { item: QuoteItem; key: keyof ty
   if (!item) throw new Error("The selected item no longer exists.");
   return { item, key: matched[2] as keyof typeof metadataValues };
 }
-/** Only these two typed item properties join ordinary FieldValues as editable audited metadata. */
+function scopeTarget(root: unknown, path: string) {
+  const match = /^charges\.([^.]+)\.appliesTo$/.exec(path);
+  if (!match || !root || typeof root !== "object" || !("charges" in root) || !Array.isArray(root.charges)) return null;
+  const charges = root.charges as Quotation["charges"];
+  const charge = /^\d+$/.test(match[1]) ? charges[Number(match[1])] : charges.find(c => c.id === match[1]);
+  if (!charge || charge.itemId || charge.appliesTo === "item") throw new Error("Item-specific charge links cannot be reassigned here.");
+  return charge;
+}
 export function resolveCorrectableField(root: unknown, path: string): FieldValue {
+  const scope = scopeTarget(root, path);
+  if (scope) return { state: "value", value: scope.appliesTo, raw: null, sourceIds: [...new Set([...scope.amount.sourceIds, ...scope.currency.sourceIds])], origin: "supplier" };
   const target = metadata(root, path);
   if (!target) return resolveField(root, path);
   return { state: "value", value: target.item[target.key], raw: null, sourceIds: [...target.item.sourceIds], origin: "supplier" };
 }
 /** Restore an audited interpretation on a cloned quotation, including synthesized enum metadata. */
 export function restoreCorrectionValue(quotation: Quotation, path: string, value: FieldValue): void {
+  const scope = scopeTarget(quotation, path);
+  if (scope) {
+    if (value.state !== "value" || (value.value !== "quotation" && value.value !== "unknown")) throw new Error("Choose quotation or unknown for charge scope.");
+    scope.appliesTo = value.value;
+    return;
+  }
   const target = metadata(quotation, path);
   if (target) {
     const restored = value.state === "value" ? value.value : target.key === "kind" ? "unknown" : "not_stated";
@@ -54,9 +69,12 @@ export function applyCorrection(comparison: Comparison, input: CorrectionInput):
   if (!quotation) throw new Error("Quotation not found.");
   const typed = metadata(quotation, input.path), target = resolveCorrectableField(quotation, input.path);
   let before = structuredClone(target);
-  if (typed) {
+  const scope = scopeTarget(quotation, input.path);
+  if (typed || scope) {
     const previous = [...copy.corrections].reverse().find(correction => {
       if (correction.quotationId !== quotation.id) return false;
+      if (scope) return scopeTarget(quotation, correction.path)?.id === scope.id;
+      if (!typed) return false;
       const other = metadata(quotation, correction.path); return other?.item.id === typed.item.id && other.key === typed.key;
     });
     if (previous) before = structuredClone(previous.after);
@@ -73,6 +91,11 @@ export function applyCorrection(comparison: Comparison, input: CorrectionInput):
   const itemSelector = input.path.startsWith("items.") ? input.path.split(".")[1] : null;
   const item = itemSelector ? quotation.items.find((i, index) => i.id === itemSelector || String(index) === itemSelector) : null;
   for (const issue of quotation.issues) {
+    if (scope && issue.code === "unverified_evidence" && issue.fieldPath === `charges.${scope.id}.appliesTo`) {
+      issue.resolved = scope.appliesTo === "quotation";
+      if (issue.resolved) issue.resolution = `User correction: ${input.reason.trim()}`;
+      else delete issue.resolution;
+    }
     if ((issue.fieldPath === input.path || (item && issue.itemId === item.id && issue.fieldPath?.endsWith(`.${key}`))) && ["missing_field", "ambiguous_value"].includes(issue.code) && state === "value") { issue.resolved = true; issue.resolution = `User correction: ${input.reason.trim()}`; }
   }
   const identityOnly = input.path.startsWith("supplier.") || ["quotationNumber", "date", "revision"].includes(input.path);
