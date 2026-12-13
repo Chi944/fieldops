@@ -55,6 +55,16 @@ npx --no-install tsx scripts/audit-focused-development.ts --name groq-evidence-v
 npx --no-install tsx scripts/compare-development.ts --name groq-evidence-v5-2026-12-14
 ```
 
-The general benchmark in `scripts/evaluate.ts` currently calls the legacy extractor. Do not use its results as independent validation of v5. A dedicated frozen v5 run must select the same transport, capture its dependencies, and enforce the shared free allowance before testing unseen documents. Do not start independent validation until fresh development extraction passes. Do not use held-out failures for tuning.
+### Independent extraction and matching
+
+After a clean GPT-OSS development phase and its source audit, run the following on a separate UTC day. The default benchmark still uses the legacy extractor. Only the explicit v5 option selects the same GPT-OSS transport, retention policy and single attempt per request.
+
+```powershell
+npm run eval -- --live --split heldout --release-v5 --max-new-requests 12
+```
+
+The command checks the fresh report and audit before reading the independent split. It freezes the candidate, evaluator and dataset, requires the full 12 synthetic documents and reuses validated checkpoints. Reserve 90,000 estimated tokens from the shared daily ledger per active UTC day. The additional daily cap is 12 dispatches, paced at least a minute apart. Resume the same command on a later UTC day after a request limit or provider quota stop. Preserve the ledger, freeze, rejected responses and checkpoints. Investigate uncertain dispatches without retrying them.
+
+Session reports stay under `eval/runs/private/<runId>/sessions/<sessionId>.report.json`. Publish only reviewed aggregates and limitations. Inspect extraction readiness, evidence, unanswered terms, incorrect comparisons and precision/recall on both gold and extracted items. A completed measurement alone does not authorize deployment. Leave production off for failed gates. Keep the first measurements and never use these documents to tune extraction.
 
 Report both the original positional scores and aligned audit. No held-out tuning. Partial or unsupported results keep AI disabled. Only GPT-OSS can be considered for the invited pilot after the [release checks](production-readiness.md#remaining-broad-release-gates) including independent validation. The [deployment guide](deployment.md) applies to both runtimes. The opt-in transport is `FIELDOPS_EXTRACTION_TRANSPORT=focused_fields_v5`. It cannot enable inference on its own.

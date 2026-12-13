@@ -2,11 +2,14 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { releaseBudget, releaseIdentity } from "../scripts/release-validation";
+import { parseOptions } from "../scripts/evaluate";
 import { acquireModelStudyBudget, assertComparableModelConfigurations, inspectModelStudyBudget } from "../eval/model-study-control";
 import { developmentRequestController, parseDevelopmentOptions, requestReservation, summarizeDevelopmentUsage, unattemptedDevelopmentScore, type DevelopmentEvent } from "../eval/development-control";
 import { readDevelopmentManifest } from "../scripts/evaluate-development";
 import { aggregateExtractionMetrics } from "../eval/metrics";
-import type { AIRequest, AIResult } from "../src/lib/ai/groq";
+import { ProcessingError } from "../src/lib/processing/errors";
+import { AIInterpretationError, type AIRequest, type AIResult } from "../src/lib/ai/groq";
 
 const directories: string[] = [];
 afterEach(async () => { for (const directory of directories.splice(0)) await rm(directory, { recursive: true, force: true }); });
@@ -17,6 +20,42 @@ async function journal(root: string, name: string, phase: "before" | "after", ev
 const reservation = (tokens: number, date = at): DevelopmentEvent => ({ kind: "reservation", at: date, attemptSlots: 2, reservedTokens: tokens });
 const request: AIRequest = { purpose: "extraction", schema: {}, system: "Synthetic", user: "Synthetic", maxOutputTokens: 10 };
 const result: AIResult = { data: {}, model: "INJECTED-NO-PROVIDER", inputTokens: 3, outputTokens: 2, elapsedMs: 1, costUsd: null, usageAvailable: true };
+
+describe("release validation admission", () => {
+  it("requires live, bounded, independent validation and a verified fresh report", async () => {
+    const args = ["--live", "--split", "heldout", "--release-v5", "--max-new-requests", "12"];
+    expect(parseOptions(args)).toMatchObject({ releaseV5: true, split: "heldout", maxNewRequests: 12 });
+    for (const extra of [["--allow-posthoc"], ["--wait-quota"], ["--document", "one"]]) expect(() => parseOptions([...args, ...extra])).toThrow();
+    expect(() => parseOptions([...args.slice(0, -1), "13"])).toThrow();
+    expect(() => parseOptions(args.map(s => s === "heldout" ? "dev" : s))).toThrow();
+    await expect(releaseIdentity(await temporary())).rejects.toThrow("fresh finalized");
+  });
+  it("accounts for tokens on transport rejection and keeps the response private", async () => {
+    const root = await temporary();
+    const error = new AIInterpretationError(new ProcessingError("invalid_output", "sensitive"), result, false);
+    const budget = await releaseBudget(root, configurationHash, async () => { throw error; });
+    try { await expect(budget.request(request)).rejects.toBe(error); }
+    finally { await budget.close(); }
+    const raw = await readFile(path.join(root, "eval/runs/private/development", "release-v5-" + configurationHash.slice(0, 16), "live-before/usage.jsonl"), "utf8");
+    expect(raw).not.toContain("sensitive");
+    expect(raw.trim().split("\n").map(line => JSON.parse(line))).toMatchObject([
+      { kind: "reservation" }, { kind: "response", inputTokens: 3, outputTokens: 2, usageAvailable: true }, { kind: "failure", code: "failed" },
+    ]);
+  });
+  it("shares the UTC budget, refuses oversized inputs, and prevents duplicate inference after restart", async () => {
+    const root = await temporary(), provider = vi.fn(async () => result);
+    const first = await releaseBudget(root, configurationHash, provider);
+    try {
+      await expect(first.request({ ...request, maxOutputTokens: 8000 })).rejects.toThrow();
+      await expect(first.request(request)).resolves.toEqual(result);
+    } finally { await first.close(); }
+    expect((await inspectModelStudyBudget(root)).remainingEstimatedTokens).toBe(90000);
+    const second = await releaseBudget(root, configurationHash, provider);
+    try { await expect(second.request(request)).rejects.toThrow("Duplicate"); }
+    finally { await second.close(); }
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe("explicit fixed-cohort model comparison", () => {
   it("keeps historical defaults while requiring an explicit allowed model and full cohort", () => {
