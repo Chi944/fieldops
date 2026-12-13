@@ -36,6 +36,8 @@ The synthetic acceptance data was then removed and verified: all nine originals 
 
 ## Remaining broad-release gates
 
+The [v5 offline reconciliation](groq-evidence-v5.md) passed the selected extraction checks on all three saved development quotations, with two delivery questions remaining. The fresh study supersedes the unused v4 preflight. Keep AI off pending live and independent release checks.
+
 The [offline recovery study](groq-evidence-v4.md) recovered all 18 line items and 129 critical stated values at expected locations from saved development responses. All three quotations still require review. No fresh v4 inference or held-out validation is claimed.
 
 The [14 December follow-up](groq-live-validation-2026-12-14.md) reached 115/129 correct critical fields and 16/18 expected items with GPT-OSS. All three quotations were partial, both annotated review signals were missed and Qwen stopped on quota. Keep the invited pilot in parser-only mode.

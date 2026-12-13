@@ -75,7 +75,7 @@ type AddIssue = (q: Quotation, code: ReviewIssue["code"], message: string, ids: 
 export function checkChargeEvidence(q: Quotation, issue: AddIssue) {
   const sources = new Map(q.sources.map(s => [s.id, s]));
   for (const charge of q.charges) {
-    if (charge.appliesTo === "item") continue;
+    if (charge.appliesTo === "item" || charge.summaryProof) continue;
     const ids = charge.amount.sourceIds;
     const claims = q.attributes.filter(a => a.key === "metadata.appliesTo" && a.value.sourceIds.some(id => ids.includes(id)));
     const claim = claims.length === 1 ? claims[0].value : null;

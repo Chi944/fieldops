@@ -36,6 +36,8 @@ function scopeTarget(root: unknown, path: string) {
 }
 export function resolveCorrectableField(root: unknown, path: string): FieldValue {
   const scope = scopeTarget(root, path);
+  if (scope?.summaryProof) return { state: "value", value: scope.appliesTo, raw: null, origin: "calculated",
+    sourceIds: [...scope.summaryProof.sourceIds], calculation: { formula: "Quoted subtotal + stated charges = quoted total", inputPaths: scope.summaryProof.inputPaths, version: scope.summaryProof.version } };
   if (scope) return { state: "value", value: scope.appliesTo, raw: null, sourceIds: [...new Set([...scope.amount.sourceIds, ...scope.currency.sourceIds])], origin: "supplier" };
   const target = metadata(root, path);
   if (!target) return resolveField(root, path);
@@ -47,6 +49,9 @@ export function restoreCorrectionValue(quotation: Quotation, path: string, value
   if (scope) {
     if (value.state !== "value" || (value.value !== "quotation" && value.value !== "unknown")) throw new Error("Choose quotation or unknown for charge scope.");
     scope.appliesTo = value.value;
+    if (value.origin === "calculated" && value.calculation?.version === "quoted-summary-1") {
+      scope.summaryProof = { sourceIds: [...value.sourceIds], inputPaths: [...value.calculation.inputPaths], version: "quoted-summary-1" };
+    } else delete scope.summaryProof;
     return;
   }
   const target = metadata(quotation, path);
@@ -61,6 +66,21 @@ export function restoreCorrectionValue(quotation: Quotation, path: string, value
   if (!value.candidates) delete field.candidates;
   if (!value.calculation) delete field.calculation;
 }
+/** Invalidate basket-level derivations on a change to any commercial input.
+ * A scope explicitly confirmed by the buyer is no longer a derived value. */
+export function invalidateSummaryProofs(quotation: Quotation) {
+  for (const charge of quotation.charges) {
+    if (!charge.summaryProof) continue;
+    const fieldPath = `charges.${charge.id}.appliesTo`;
+    const sourceIds = charge.summaryProof.sourceIds;
+    delete charge.summaryProof;
+    charge.appliesTo = "unknown";
+    quotation.issues.push({ id: `summary-scope-${charge.id}`, code: "unverified_evidence", severity: "warning",
+      documentId: quotation.documentId, sourceIds, fieldPath, resolved: false,
+      message: "The quoted basket changed. Confirm this charge's scope before comparing costs." });
+  }
+}
+
 /** Immutable append-only correction audit. baseVersion is Comparison.revision, not extractionVersion. */
 export function applyCorrection(comparison: Comparison, input: CorrectionInput): Comparison {
   if (comparison.revision !== input.baseVersion) throw new StaleRevisionError();
@@ -99,8 +119,15 @@ export function applyCorrection(comparison: Comparison, input: CorrectionInput):
     if ((issue.fieldPath === input.path || (item && issue.itemId === item.id && issue.fieldPath?.endsWith(`.${key}`))) && ["missing_field", "ambiguous_value"].includes(issue.code) && state === "value") { issue.resolved = true; issue.resolution = `User correction: ${input.reason.trim()}`; }
   }
   const identityOnly = input.path.startsWith("supplier.") || ["quotationNumber", "date", "revision"].includes(input.path);
+  if (scope && scope.appliesTo === "unknown" && !quotation.issues.some(i => i.code === "unverified_evidence" && i.fieldPath === `charges.${scope.id}.appliesTo`)) {
+    quotation.issues.push({ id: `summary-scope-${scope.id}`, code: "unverified_evidence", severity: "warning",
+      documentId: quotation.documentId, sourceIds: before.sourceIds, fieldPath: `charges.${scope.id}.appliesTo`, resolved: false,
+      message: "Confirm this charge's scope before comparing costs." });
+  }
+  const affectsBasket = !identityOnly && (!scope || input.value === "unknown");
+  if (affectsBasket) invalidateSummaryProofs(quotation);
   if (!identityOnly) for (const group of copy.groups) {
-    if (group.members.some(m => m.quotationId === quotation.id && (!item || m.itemId === item.id))) {
+    if (group.members.some(m => m.quotationId === quotation.id && (!item || m.itemId === item.id || quotation.charges.some(c => c.appliesTo === "unknown")))) {
       if (group.status === "approved") group.status = "stale";
       group.approvedRevision = null; delete group.acceptedOrderQuantities[quotation.id];
     }

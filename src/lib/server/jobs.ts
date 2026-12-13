@@ -76,7 +76,7 @@ export async function executeRun(repository: Repository, id: string): Promise<vo
     // checks above always take precedence over the choice of transport.
     const candidate = process.env.FIELDOPS_EXTRACTION_TRANSPORT;
     const quotation = await extractQuotation(parsed, { signal: controller.signal, extractionVersion: run.extractionVersion,
-      ...(candidate === "focused_fields_v3" || candidate === "focused_fields_v4" ? { extractionTransport: candidate, chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 } : {}),
+      ...(candidate === "focused_fields_v3" || candidate === "focused_fields_v4" || candidate === "focused_fields_v5" ? { extractionTransport: candidate, chunkFailurePolicy: "retain_valid_chunks_v1", maxTransportAttempts: 1 } : {}),
       checkpoint: {
         get: async (key) => await repository.getCheckpoint(document.id, key) as import("@/lib/ai").AIResult | null,
         set: async (key, value) => { if (run) await repository.saveCheckpoint(run, key, value); },

@@ -40,7 +40,7 @@ async function seed(processingMode: ProcessingMode = "parse_only") {
 }
 
 describe("persisted parser-only processing", () => {
-  it.each(["focused_fields_v3", "focused_fields_v4"])("journals rejected %s responses privately without replaying them and fences stale diagnostic writes", async transport => {
+  it.each(["focused_fields_v3", "focused_fields_v4", "focused_fields_v5"])("journals rejected %s responses privately without replaying them and fences stale diagnostic writes", async transport => {
     vi.stubEnv("FIELDOPS_PROCESSING_MODE", "ai"); vi.stubEnv("GROQ_API_KEY", "synthetic-test-key-never-sent");
     vi.stubEnv("GROQ_FREE_TIER_CONFIRMED", "true"); vi.stubEnv("GROQ_ZDR_CONFIRMED", "true"); vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-120b");
     vi.stubEnv("FIELDOPS_EXTRACTION_TRANSPORT", transport);
