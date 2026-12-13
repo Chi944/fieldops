@@ -31,7 +31,9 @@ Only two Qwen preview responses were available from the interrupted study. One n
 
 Run `npx --no-install tsx scripts/replay-evidence-v4.ts` from the original evaluation checkout with the ignored v3 private outcomes and outputs. The script checks the frozen annotations, file hashes, phase identities, original scores, receipt counts and request keys. It uses the original prompt and schema. Eleven expanded GPT-OSS responses re-enter domain validation and one rejected response re-enters the transport decoder. The replay uses an injected request function with no network fallback. Review the emitted summary against the published JSON. The exclusive `--publish` option has already run. Other checkouts can run the synthetic regression tests without private artifacts.
 
-## Fresh development study
+## Superseded development protocol
+
+The [v5 study](groq-evidence-v5.md) replaces this planned live run. Preserve the v4 capture and use revision `fd3d620` to reproduce the historical replay.
 
 The [v4 request capture](../eval/results/development/groq-evidence-v4-2026-12-14/offline-preflight.json) froze both configurations at revision `fd3d620`. Each has 12 requests, 99 source records and 61,929 estimated tokens. The largest reservation estimate is 5,918. The capture injected invalid responses and sent nothing. Use the original Node 24.19.0 Windows environment with its OCR assets. Before each phase check the configuration fingerprints, free-only and Zero Data Retention confirmations, and shared budget.
 

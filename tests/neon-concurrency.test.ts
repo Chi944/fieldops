@@ -68,7 +68,10 @@ describe.runIf(enabled)("real PostgreSQL17 independent-session capacity races", 
     await docker(["run", "--detach", "--rm", "--network", "none", "--name", container, "--env", "POSTGRES_HOST_AUTH_METHOD=trust", "postgres:17-alpine"], undefined, 90000);
     started = true;
     let ready = false;
-    for (let attempt = 0; attempt < 50; attempt++) {
+    // Shared CI runners can spend more than five seconds in initdb. Bound
+    // readiness by elapsed time, independently of docker exec latency.
+    const deadline = performance.now() + 45000;
+    while (performance.now() < deadline) {
       try { if (await query("select 1") === "1") { ready = true; break; } }
       catch (error) {
         // psql exit2 is connection failure. SQL errors (exit3), Docker errors and
@@ -77,7 +80,7 @@ describe.runIf(enabled)("real PostgreSQL17 independent-session capacity races", 
       }
       await new Promise(resolve => setTimeout(resolve, 100));
     }
-    if (!ready) throw new Error("Disposable PostgreSQL did not start.");
+    if (!ready) throw new Error("Disposable PostgreSQL did not accept a TCP query within 45 seconds.");
     expect(await query("select host(inet_server_addr())")).toBe("127.0.0.1");
     await query(`create schema neon_auth;
       create table neon_auth."user"(id uuid primary key,name text,email text,image text,banned boolean,"banExpires" timestamptz);
@@ -88,7 +91,7 @@ describe.runIf(enabled)("real PostgreSQL17 independent-session capacity races", 
     const version = await query("show server_version");
     expect(version).toMatch(/^17\./);
     console.info(`Disposable PostgreSQL version: ${version}`);
-  }, 120000);
+  }, 180000);
   beforeEach(async () => {
     await query('truncate public.workspaces,public.deletion_outbox,public.processing_budget,public.processing_reservations cascade; delete from neon_auth."user";');
   });

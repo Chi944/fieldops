@@ -233,3 +233,10 @@
 - Docker was initially unavailable. After startup all 623 tests passed across 73 files including six PostgreSQL concurrency tests. Both dependency audits, lint, type checking, the production build and all 10 browser tests passed. Confirmed the local AI configuration without sending a request.
 - Froze both v4 model fingerprints. The UTC day had zero remaining local allowance. Keep production parser-only and run the primary and preview phases on separate free days. No held-out tuning, new inference or paid fallback.
 - Both GitHub verification jobs and the Vercel preview passed before [PR 7](https://github.com/Chi944/fieldops/pull/7) merged.
+
+## 14 December 2026 — source-linked quotation summaries
+
+- [v5 replay and protocol](groq-evidence-v5.md) supersede the pending v4 live study. Two identical offline replays returned 3/3 complete quotations, 129/129 critical stated fields at expected locations, 18/18 aligned items and 224/224 resolvable field references. The nine prior blockers cleared. Missing delivery prices remain visible on two quotations. The historical positional score remains 0/2 while charge alignment verifies 2/2 missing amounts.
+- Scope calculated from a reconciled quoted basket is separately labelled, exported with evidence and invalidated after commercial changes. Disclosure notes retain their original text and source IDs. No prompt or gold changes. No fresh model or held-out extraction was run.
+- All 639 tests including PostgreSQL and 10 isolated browser scenarios passed locally, along with type checking, lint, production build and both dependency audits. A CI runner timed out on disposable database startup. Switched the test setup from a fixed retry count to a bounded 45-second TCP readiness deadline without changing database assertions. Repeated local tests passed.
+- The free ledger had 0 remaining on 13 December UTC. Verified both frozen model configurations and updated the existing 08:02 Singapore check to v5. Production AI remains off until fresh and independent checks pass.
