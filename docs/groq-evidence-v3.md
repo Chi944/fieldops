@@ -1,6 +1,6 @@
 # FieldOps extraction follow-up · 13 December 2026
 
-**Awaiting fresh Free-tier inference.** The [earlier live run](groq-live-validation-2026-12-13.md) returned 0/3 complete GPT-OSS quotations, 101/129 critical fields, 14/18 expected line items and one quota-interrupted Qwen run. This follow-up preserves the original measurements and annotations.
+**[Live study completed on 14 December](groq-live-validation-2026-12-14.md).** Both phases are finalized. Keep the original study name reserved. Production remains parser-only. The [earlier live run](groq-live-validation-2026-12-13.md) returned 0/3 complete GPT-OSS quotations, 101/129 critical fields, 14/18 expected line items and one quota-interrupted Qwen run. This follow-up preserves the original measurements and annotations.
 
 ## Changes and offline checks
 

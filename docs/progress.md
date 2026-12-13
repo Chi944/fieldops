@@ -220,3 +220,8 @@
 - The initial release audit found 28 production dependency findings. Updated the lockfile, Next.js, Sharp, Trigger packages, schema validation and transitive authentication and archive libraries. Both audits now report zero findings. Excluded runtime-only paths from build tracing after the first local build warned about repository-wide tracing. All 28 final traces were clear.
 - After updating a stale version-selection test and correcting the package citation type check, the complete local run passed 614 tests in 72 files with PostgreSQL, 10 browser workflows, type checking, lint and build. Hosted processing remains parser-only pending a successful live evaluation and release checks.
 - Both initial Linux CI runs failed the real OCR assertion. The synthetic scan depended on system Arial and only digits were recognized. Rendering with the bundled DM Sans font preserved the word and region assertions and passed all 18 processing tests locally with system font loading disabled. Production OCR and the frozen fingerprints are unchanged.
+
+## 14 December 2026 — live Groq evidence study
+
+- Ran the frozen development study manually, verified both fingerprints and finalized both phases and audits. [Measured results](groq-live-validation-2026-12-14.md) show 115/129 correct critical fields, 16/18 items and 0/3 complete GPT-OSS quotations. Supplier names matched and the CSV price alert cleared. The same-source package unit excerpt was too short for the decoder.
+- Qwen stopped on quota at dispatch three. Both reservations remain in the ledger. All 378 targeted tests passed. Hosted status confirmed parser-only processing after the run. No production settings changed.
