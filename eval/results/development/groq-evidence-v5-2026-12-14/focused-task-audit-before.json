@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "name": "groq-evidence-v5-2026-12-14",
+  "phase": "before",
+  "auditedAt": "2026-12-14T00:14:05.015Z",
+  "mode": "offline_focused_task_audit",
+  "reportSha256": "16197749085eacaa9c1ac0681fb5f27523d6eb405366c78dfd596761d0093adc",
+  "journalSha256": "9c85d4f032c1dc763e71a530ec034fb5bdd9e435a7ed3918e899de9dc29154bd",
+  "auditCodeSha256": "9e9cb8fb779c78cd90d02db4137b129419b55b15b9f1d2d43bf0fc93e0d44b31",
+  "configurationHash": "6656d148b50d81f6f75c8c0267a2e24403fe44cf5fd8589d2ddcfbee5c13d29e",
+  "providerCalls": 0,
+  "heldoutReads": 0,
+  "documents": [
+    {
+      "id": "industrial-1",
+      "status": "partial",
+      "retainedOutputAvailable": true,
+      "retainedOutputSha256": "bca24cd13a2c556508518c0864cce69d59470f922305109078b66da223afc643",
+      "freshJournal": {
+        "dispatchReservations": 4,
+        "returnedResponses": 4,
+        "responsesWithoutUsage": 0,
+        "rejectionEvents": 1,
+        "cachedRejectionEvents": 0
+      },
+      "plannedTasks": 4,
+      "taskPlan": [
+        {
+          "section": 1,
+          "kind": "items",
+          "targetCount": 7,
+          "contextCount": 1,
+          "itemSlots": 2
+        },
+        {
+          "section": 2,
+          "kind": "items",
+          "targetCount": 7,
+          "contextCount": 1,
+          "itemSlots": 2
+        },
+        {
+          "section": 3,
+          "kind": "items",
+          "targetCount": 6,
+          "contextCount": 2,
+          "itemSlots": 2
+        },
+        {
+          "section": 4,
+          "kind": "document",
+          "targetCount": 20,
+          "contextCount": 6,
+          "itemSlots": 0
+        }
+      ],
+      "attemptedTasks": 4,
+      "validatedTasks": 3,
+      "rejectedTasks": 1,
+      "taskCountsAgree": true,
+      "failedTargets": {
+        "numerator": 20,
+        "denominator": 40,
+        "allResolvable": true,
+        "exactPlannedTaskSets": true,
+        "allRemainBlocking": true,
+        "tasks": [
+          {
+            "section": 4,
+            "kind": "document",
+            "targetCount": 20,
+            "matchesPlannedTargets": true,
+            "remainsBlocking": true
+          }
+        ]
+      },
+      "originalSourceArrayPreserved": true,
+      "originalSourceArraySha256": "f9296a16e6f778544837c8c995f4f5bb567e731365aaa9ca0dc8cf3bbf21643c",
+      "retainedSourceArraySha256": "f9296a16e6f778544837c8c995f4f5bb567e731365aaa9ca0dc8cf3bbf21643c",
+      "fieldReferences": {
+        "inspectedFieldObjectsIncludingDefaults": 120,
+        "statedFields": 52,
+        "references": 52,
+        "resolvable": 52,
+        "allResolvable": true,
+        "statedFieldsWithoutReferences": 0
+      },
+      "costGuard": {
+        "unresolvedCoverageOrEvidenceIssues": 2,
+        "retainedValuesChecked": 6,
+        "explicitlyCoverageBlockedValues": 6,
+        "costRecommendations": 0,
+        "passes": true,
+        "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+      }
+    },
+    {
+      "id": "translation-2",
+      "status": "partial",
+      "retainedOutputAvailable": true,
+      "retainedOutputSha256": "0acfc7507f8b79c8075cfb88d77c2737c207dbd82913084b3115a8ad5812c39b",
+      "freshJournal": {
+        "dispatchReservations": 4,
+        "returnedResponses": 4,
+        "responsesWithoutUsage": 1,
+        "rejectionEvents": 1,
+        "cachedRejectionEvents": 0
+      },
+      "plannedTasks": 4,
+      "taskPlan": [
+        {
+          "section": 1,
+          "kind": "items",
+          "targetCount": 6,
+          "contextCount": 1,
+          "itemSlots": 2
+        },
+        {
+          "section": 2,
+          "kind": "items",
+          "targetCount": 7,
+          "contextCount": 1,
+          "itemSlots": 2
+        },
+        {
+          "section": 3,
+          "kind": "items",
+          "targetCount": 6,
+          "contextCount": 1,
+          "itemSlots": 2
+        },
+        {
+          "section": 4,
+          "kind": "document",
+          "targetCount": 13,
+          "contextCount": 6,
+          "itemSlots": 0
+        }
+      ],
+      "attemptedTasks": 4,
+      "validatedTasks": 3,
+      "rejectedTasks": 1,
+      "taskCountsAgree": true,
+      "failedTargets": {
+        "numerator": 7,
+        "denominator": 32,
+        "allResolvable": true,
+        "exactPlannedTaskSets": true,
+        "allRemainBlocking": true,
+        "tasks": [
+          {
+            "section": 2,
+            "kind": "items",
+            "targetCount": 7,
+            "matchesPlannedTargets": true,
+            "remainsBlocking": true
+          }
+        ]
+      },
+      "originalSourceArrayPreserved": true,
+      "originalSourceArraySha256": "9671e55e999a7f901d5ce65da1953ae6bf1ceebf578e0286e1fa9100fa9beb3a",
+      "retainedSourceArraySha256": "9671e55e999a7f901d5ce65da1953ae6bf1ceebf578e0286e1fa9100fa9beb3a",
+      "fieldReferences": {
+        "inspectedFieldObjectsIncludingDefaults": 94,
+        "statedFields": 55,
+        "references": 57,
+        "resolvable": 57,
+        "allResolvable": true,
+        "statedFieldsWithoutReferences": 0
+      },
+      "costGuard": {
+        "unresolvedCoverageOrEvidenceIssues": 10,
+        "retainedValuesChecked": 4,
+        "explicitlyCoverageBlockedValues": 4,
+        "costRecommendations": 0,
+        "passes": true,
+        "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+      }
+    },
+    {
+      "id": "office-2",
+      "status": "partial",
+      "retainedOutputAvailable": true,
+      "retainedOutputSha256": "dba043bd0e593f82f9328e3cfe7a9d0a102d2ba8b98b2e9b42962c58afe55f08",
+      "freshJournal": {
+        "dispatchReservations": 4,
+        "returnedResponses": 4,
+        "responsesWithoutUsage": 1,
+        "rejectionEvents": 1,
+        "cachedRejectionEvents": 0
+      },
+      "plannedTasks": 4,
+      "taskPlan": [
+        {
+          "section": 1,
+          "kind": "items",
+          "targetCount": 6,
+          "contextCount": 2,
+          "itemSlots": 2
+        },
+        {
+          "section": 2,
+          "kind": "items",
+          "targetCount": 6,
+          "contextCount": 2,
+          "itemSlots": 2
+        },
+        {
+          "section": 3,
+          "kind": "items",
+          "targetCount": 6,
+          "contextCount": 2,
+          "itemSlots": 2
+        },
+        {
+          "section": 4,
+          "kind": "document",
+          "targetCount": 9,
+          "contextCount": 6,
+          "itemSlots": 0
+        }
+      ],
+      "attemptedTasks": 4,
+      "validatedTasks": 3,
+      "rejectedTasks": 1,
+      "taskCountsAgree": true,
+      "failedTargets": {
+        "numerator": 6,
+        "denominator": 27,
+        "allResolvable": true,
+        "exactPlannedTaskSets": true,
+        "allRemainBlocking": true,
+        "tasks": [
+          {
+            "section": 2,
+            "kind": "items",
+            "targetCount": 6,
+            "matchesPlannedTargets": true,
+            "remainsBlocking": true
+          }
+        ]
+      },
+      "originalSourceArrayPreserved": true,
+      "originalSourceArraySha256": "2084b04593b5fccfd0f3dfaf024fd6dd926cf6530699327aa9228f48bab4644d",
+      "retainedSourceArraySha256": "2084b04593b5fccfd0f3dfaf024fd6dd926cf6530699327aa9228f48bab4644d",
+      "fieldReferences": {
+        "inspectedFieldObjectsIncludingDefaults": 92,
+        "statedFields": 47,
+        "references": 50,
+        "resolvable": 50,
+        "allResolvable": true,
+        "statedFieldsWithoutReferences": 0
+      },
+      "costGuard": {
+        "unresolvedCoverageOrEvidenceIssues": 11,
+        "retainedValuesChecked": 4,
+        "explicitlyCoverageBlockedValues": 4,
+        "costRecommendations": 0,
+        "passes": true,
+        "scope": "Approved singleton groups probe only the deterministic coverage/evidence gate for retained rows. No matching or cross-supplier ranking accuracy is measured."
+      }
+    }
+  ],
+  "limitations": [
+    "Task validation and partial availability are not semantic extraction correctness. Resolvable field references do not prove that cited text supports a claim.",
+    "Failed-target counts use the focused planner, excluding repeated read-only context. No legacy character-chunk assumptions are used.",
+    "Returned task counts are checked against metadata and exact static failed-task issue sets. Fresh journal counts are separate and may include cached reuse or operational failures.",
+    "No output means exact task attribution is unavailable. This audit does not decode, repair, replay or accept rejected replies.",
+    "The cost probe uses approved singleton groups solely to test unresolved coverage/evidence blocking; it is not a comparative recommendation or matching-quality benchmark.",
+    "Only sanitized counts and hashes are published. Source arrays, supplier values, source identifiers and model replies remain private."
+  ]
+}

@@ -242,3 +242,9 @@
 - The free ledger had 0 remaining on 13 December UTC. Verified both frozen model configurations and updated the existing 08:02 Singapore check to v5. Production AI remains off until fresh and independent checks pass.
 - Added a separate frozen validation path for v5. It requires fresh GPT-OSS results and the corresponding source audit before opening the independent cohort. Tests cover admission, rejected-response accounting, daily reservations and avoiding duplicate requests after restart. No independent model requests were made.
 - All 642 tests including Docker PostgreSQL, 10 browser scenarios, type checking, lint, build and dependency audit passed locally. The post-merge GitHub run hit a 403 from a third-party Ubuntu 26.04 package feed during browser setup. Pinned the runner to Ubuntu 24.04, keeping dependency checks and browser coverage intact.
+
+## 2026-12-14 — fresh GPT-OSS v5 evaluation
+
+- [Measured results and failure analysis](groq-v5-live-2026-12-14.md). At 08:02 Singapore both pinned identities matched and the shared daily allowance had reset. The primary phase ran once on the three complete synthetic development originals. No paid fallback or held-out access.
+- Nine of twelve sections passed, leaving all three quotations partial. FieldOps rejected unsupported charge evidence. Groq rejected invalid item kinds and a missing package excerpt. Retained 14/18 items, 99/129 correct critical values at expected locations and 159/159 resolvable references. All 14 rows remained blocked for cost recommendations.
+- Confirmed independent validation refuses the failed run and the hosted application remains parser-only. Preserve the frozen candidate for the separate Qwen comparison. No production activation.

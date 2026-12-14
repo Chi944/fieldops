@@ -36,7 +36,7 @@ The synthetic acceptance data was then removed and verified: all nine originals 
 
 ## Remaining broad-release gates
 
-The [v5 offline reconciliation](groq-evidence-v5.md) passed the selected extraction checks on all three saved development quotations, with two delivery questions remaining. The fresh study supersedes the unused v4 preflight. Keep AI off pending live and independent release checks.
+The [v5 offline reconciliation](groq-evidence-v5.md) passed the selected extraction checks on all three saved development quotations, with two delivery questions remaining. The [fresh GPT-OSS v5 run](groq-v5-live-2026-12-14.md) lost one section per quotation and passed 0/3. Critical accuracy was 99/129 and item recall was 14/18. Independent validation is blocked. Keep production in parser-only mode.
 
 The [offline recovery study](groq-evidence-v4.md) recovered all 18 line items and 129 critical stated values at expected locations from saved development responses. All three quotations still require review. No fresh v4 inference or held-out validation is claimed.
 

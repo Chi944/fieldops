@@ -1,6 +1,6 @@
 # Quoted charge reconciliation · 14 December 2026
 
-The [v5 replay](../eval/results/development/groq-evidence-v3-2026-12-13/offline-replay-v5.json) passed the selected extraction gate for all three development originals. **Fresh Groq inference and independent validation are pending.** Two suppliers still need to price delivery. Production stays parser-only.
+The [v5 replay](../eval/results/development/groq-evidence-v3-2026-12-13/offline-replay-v5.json) passed the selected extraction gate for all three development originals. **[Fresh GPT-OSS inference](groq-v5-live-2026-12-14.md) passed 0/3.** Each original lost one section. Two suppliers still need to price delivery. Independent validation is blocked and production stays parser-only.
 
 | Measure | [v4 replay](groq-evidence-v4.md) | v5 replay |
 | --- | ---: | ---: |
